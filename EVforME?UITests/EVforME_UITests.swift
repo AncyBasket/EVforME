@@ -22,7 +22,7 @@ final class EVforME_UITests: XCTestCase {
     func testInputToVerdictFlow() throws {
         let app = XCUIApplication()
         app.launchEnvironment["UITEST_PRESET_VEHICLES"] = "1"
-        app.launch()
+        app.launchForUITest()
 
         // Dismiss onboarding / quick-start (IT/EN; PrimaryButton may uppercase label)
         dismissQuickStartIfNeeded(app)
@@ -78,7 +78,7 @@ final class EVforME_UITests: XCTestCase {
         let app = XCUIApplication()
         app.launchEnvironment["UITEST_PRESET_VEHICLES"] = "1"
         app.launchEnvironment["UITEST_PARTIAL_BOLLO"] = "1"
-        app.launch()
+        app.launchForUITest()
 
         dismissQuickStartIfNeeded(app)
 
@@ -114,7 +114,7 @@ final class EVforME_UITests: XCTestCase {
         app.launchEnvironment["UITEST_SOURCE_FUEL"] = "lpg"
         app.launchEnvironment["UITEST_FUEL_PRICE"] = "0.78"
         app.launchEnvironment["UITEST_EXPAND_ADVANCED"] = "1"
-        app.launch()
+        app.launchForUITest()
 
         dismissQuickStartIfNeeded(app)
 
@@ -177,7 +177,7 @@ final class EVforME_UITests: XCTestCase {
     func testSliderUpdatesValue() throws {
         let app = XCUIApplication()
         app.launchEnvironment["UITEST_PRESET_VEHICLES"] = "1"
-        app.launch()
+        app.launchForUITest()
 
         dismissQuickStartIfNeeded(app)
 
@@ -232,7 +232,7 @@ final class EVforME_UITests: XCTestCase {
         let app = XCUIApplication()
         app.launchEnvironment["UITEST_PRESET_VEHICLES"] = "1"
         app.launchEnvironment["UITEST_OPEN_TARGET_PICKER"] = "1"
-        app.launch()
+        app.launchForUITest()
 
         dismissQuickStartIfNeeded(app)
 
@@ -293,7 +293,7 @@ final class EVforME_UITests: XCTestCase {
         let app = XCUIApplication()
         app.launchEnvironment["UITEST_PRESET_VEHICLES"] = "1"
         app.launchEnvironment["UITEST_OPEN_TARGET_PICKER"] = "1"
-        app.launch()
+        app.launchForUITest()
 
         dismissQuickStartIfNeeded(app)
 
@@ -418,7 +418,7 @@ final class EVforME_UITests: XCTestCase {
         app.launchEnvironment["UITEST_PRESET_VEHICLES"] = "1"
         app.launchEnvironment["UITEST_PARTIAL_PHEV_KWH_ONLY"] = "1"
         app.launchArguments += ["-UITesting", "-DisableAnimations"]
-        app.launch()
+        app.launchForUITest()
 
         dismissQuickStartIfNeeded(app)
 
@@ -481,7 +481,7 @@ final class EVforME_UITests: XCTestCase {
         app.launchEnvironment["UITEST_PRESET_VEHICLES"] = "1"
         app.launchEnvironment["UITEST_PARTIAL_PHEV_KWH_ONLY"] = "1"
         app.launchArguments += ["-UITesting", "-DisableAnimations"]
-        app.launch()
+        app.launchForUITest()
 
         dismissQuickStartIfNeeded(app)
 
@@ -566,7 +566,7 @@ final class EVforME_UITests: XCTestCase {
         app.launchEnvironment["UITEST_PRESET_VEHICLES"] = "1"
         app.launchEnvironment["UITEST_INCOMPLETE_PHEV"] = "1"
         app.launchArguments += ["-UITesting", "-DisableAnimations"]
-        app.launch()
+        app.launchForUITest()
 
         dismissQuickStartIfNeeded(app)
 
@@ -633,7 +633,7 @@ final class EVforME_UITests: XCTestCase {
     @MainActor
     func testLaunchPerformance() throws {
         measure(metrics: [XCTApplicationLaunchMetric()]) {
-            XCUIApplication().launch()
+            XCUIApplication().launchForUITest()
         }
     }
 
@@ -814,7 +814,7 @@ final class EVforME_UITests: XCTestCase {
         app.launchEnvironment["UITEST_MARKET"] = "DE"
         app.launchEnvironment["UITEST_EXPAND_ADVANCED"] = "1"
         app.launchArguments += ["-UITesting", "-DisableAnimations"]
-        app.launch()
+        app.launchForUITest()
 
         dismissQuickStartIfNeeded(app)
 
@@ -879,7 +879,7 @@ final class EVforME_UITests: XCTestCase {
         app.launchEnvironment["UITEST_FUEL_PRICE"] = "1.85"
         app.launchEnvironment["UITEST_ELECTRICITY_PRICE"] = "0.40"
         app.launchEnvironment["UITEST_PUBLIC_ELECTRICITY_PRICE"] = "0.70"
-        app.launch()
+        app.launchForUITest()
         dismissQuickStartIfNeeded(app)
 
         let tellMeEN2 = app.buttons["Tell me the truth"]

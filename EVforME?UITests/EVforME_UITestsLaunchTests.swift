@@ -27,7 +27,7 @@ final class EVforME_UITestsLaunchTests: XCTestCase {
     func testLaunch() throws {
         XCUIDevice.shared.orientation = .portrait
         let app = XCUIApplication()
-        app.launch()
+        app.launchForUITest()
 
         // Insert steps here to perform after app launch but before taking a screenshot,
         // such as logging into a test account or navigating somewhere in the app
