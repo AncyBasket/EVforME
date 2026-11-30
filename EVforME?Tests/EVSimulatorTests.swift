@@ -67,7 +67,11 @@ final class EVSimulatorTests: XCTestCase {
             fearReality: [],
             yearlyComparison: [],
             sourceYearlyBreakdown: emptyBreakdown,
-            targetYearlyBreakdown: emptyBreakdown
+            targetYearlyBreakdown: emptyBreakdown,
+            comparisonIntent: .alreadyOwned,
+            ownershipYears: 5,
+            netPurchasePremiumEUR: 0,
+            paybackYears: nil
         )
     }
 
@@ -125,7 +129,7 @@ final class EVSimulatorTests: XCTestCase {
         let result = requireSimulate(input: input)
 
         // Then — seed/bollo stime possono spostare il bordo maybe/notYet; resta un verdetto valido.
-        XCTAssertTrue([EVVerdict.maybe, .notYet, .yes].contains(result.verdict))
+        XCTAssertTrue([EVVerdict.maybe, .notYet, .yes, .roughlyEven].contains(result.verdict))
         XCTAssertFalse(result.keyReasons.isEmpty)
     }
     
@@ -150,7 +154,7 @@ final class EVSimulatorTests: XCTestCase {
         XCTAssertGreaterThan(result.weeklyCharges ?? 0, 0)
         if result.verdict != .notYet {
             // Con alcuni seed EV molto efficienti il verdetto può restare positivo.
-            XCTAssertTrue([EVVerdict.yes, .maybe, .notYet].contains(result.verdict))
+            XCTAssertTrue([EVVerdict.yes, .maybe, .notYet, .roughlyEven].contains(result.verdict))
         }
     }
     
@@ -589,8 +593,9 @@ final class EVSimulatorTests: XCTestCase {
             ownResult.keyReasons.contains(where: { $0 == L10n.comparisonIntentOwnedReason }),
             "Owned mode must surface opex-only reason"
         )
-        XCTAssertEqual(buyResult.verdict, ownResult.verdict)
         XCTAssertNotEqual(ownResult.verdict, .notYet)
+        // Premium listino ~28k: in acquisto non deve più dire sì solo per opex forte.
+        XCTAssertNotEqual(buyResult.verdict, .yes)
     }
 
     func testOlderICE_HasHigherMaintenanceThanNewerEV() {
@@ -965,8 +970,9 @@ final class EVSimulatorTests: XCTestCase {
     private func verdictRank(_ verdict: EVVerdict) -> Int {
         switch verdict {
         case .notYet: return 0
-        case .maybe: return 1
-        case .yes: return 2
+        case .roughlyEven: return 1
+        case .maybe: return 2
+        case .yes: return 3
         }
     }
 

@@ -44,23 +44,23 @@ final class VerdictEngineTests: XCTestCase {
 
     func testOptimisticScenarioIsMorePermissive() {
         // Mid-band opex: clears optimistic thresholds, not pessimistic.
-        // optimistic: savings>1500, delta>250; pessimistic: savings>2500, delta>450
+        // Usa alreadyOwned (premium 0) per testare solo le soglie per scenario.
         let okResult = makeResult(iceTotal: 10_000, evTotal: 8_000, yearlyIce: 2_000, yearlyEv: 1_700)
 
         let verdictOptimistic = VerdictEngine.evaluate(
             result: okResult,
             scenario: .optimistic,
-            netPurchasePremiumEUR: 80_000,
+            netPurchasePremiumEUR: 0,
             ownershipYears: 5,
-            comparisonIntent: .consideringPurchase
+            comparisonIntent: .alreadyOwned
         )
 
         let verdictPessimistic = VerdictEngine.evaluate(
             result: okResult,
             scenario: .pessimistic,
-            netPurchasePremiumEUR: 80_000,
+            netPurchasePremiumEUR: 0,
             ownershipYears: 5,
-            comparisonIntent: .consideringPurchase
+            comparisonIntent: .alreadyOwned
         )
 
         XCTAssertEqual(verdictOptimistic, .yes)
@@ -68,8 +68,8 @@ final class VerdictEngineTests: XCTestCase {
         XCTAssertNotEqual(verdictOptimistic, verdictPessimistic)
     }
 
-    func testListPricePremiumDoesNotBlockStrongOpex() {
-        // Strong opex savings: listino alto non deve più bloccare il sì.
+    func testListPricePremiumCountsInPurchaseMode() {
+        // In «Sto comprando» il premium alto blocca il sì; uno piccolo no.
         let strongOpex = makeResult(
             iceTotal: 40_000,
             evTotal: 20_000,
@@ -83,7 +83,7 @@ final class VerdictEngineTests: XCTestCase {
             ownershipYears: 5,
             comparisonIntent: .consideringPurchase
         )
-        XCTAssertEqual(withHugePremium, .yes)
+        XCTAssertNotEqual(withHugePremium, .yes)
 
         let withSmallPremium = VerdictEngine.evaluate(
             result: strongOpex,
@@ -116,12 +116,13 @@ final class VerdictEngineTests: XCTestCase {
             ownershipYears: 5,
             comparisonIntent: .alreadyOwned
         )
-        XCTAssertEqual(purchase, .yes)
         XCTAssertEqual(owned, .yes)
-        XCTAssertEqual(purchase, owned)
+        XCTAssertEqual(purchase, .notYet)
+        XCTAssertNotEqual(purchase, owned)
     }
 
     func testOpexOnly_ZeroYearlyDelta_IsNotYet() {
+        // Nome storico: con delta 0 ora è «praticamente pari».
         let flat = makeResult(iceTotal: 10_000, evTotal: 10_000, yearlyIce: 2_000, yearlyEv: 2_000)
         let verdict = VerdictEngine.evaluate(
             result: flat,
@@ -130,6 +131,6 @@ final class VerdictEngineTests: XCTestCase {
             ownershipYears: 5,
             comparisonIntent: .alreadyOwned
         )
-        XCTAssertEqual(verdict, .notYet)
+        XCTAssertEqual(verdict, .roughlyEven)
     }
 }

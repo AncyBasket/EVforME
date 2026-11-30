@@ -187,7 +187,28 @@ struct SavedScenarioSnapshot: Codable, Identifiable, Equatable {
     let bolloPartial: Bool?
 
     var verdictTitle: String {
-        (EVVerdict(rawValue: verdictRaw) ?? .maybe).title
+        let verdict = EVVerdict(rawValue: verdictRaw) ?? .maybe
+        let restored = persistedInput?.toUserInput()
+        let intent = restored?.comparisonIntent
+            ?? ComparisonIntent(rawValue: persistedInput?.comparisonIntentRaw ?? "")
+            ?? .alreadyOwned
+        let years = max(1, restored?.ownershipYears ?? persistedInput?.ownershipYears ?? 5)
+        let premium = restored?.netPurchasePremiumEUR ?? 0
+        // Proxy: mid-range savings yearly from snapshot (title purchase copy needs numbers).
+        let yearlyDelta = Double((savingsMin + savingsMax) / 2)
+        let totalOpex = yearlyDelta * Double(years)
+        let payback = intent == .consideringPurchase
+            ? VerdictEngine.paybackYears(netPurchasePremiumEUR: premium, yearlyDelta: yearlyDelta)
+            : nil
+        return VerdictHeadline.make(
+            verdict: verdict,
+            comparisonIntent: intent,
+            ownershipYears: years,
+            yearlyDelta: yearlyDelta,
+            totalOpexSavings: totalOpex,
+            netPurchasePremiumEUR: premium,
+            paybackYears: payback
+        ).title
     }
 
     var showsPartialBolloTotal: Bool { bolloPartial == true }

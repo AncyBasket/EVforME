@@ -114,18 +114,6 @@
 "report_included_1" = "Cost sensitivity table (fuel/electricity).";
 "report_included_2" = "Charging feasibility summary for your profile.";
 "report_included_3" = "Shareable PDF with recommendation.";
-"verdict_yes" = "Yes, EV works for you.";
-"verdict_maybe" = "Yes, but with compromises.";
-"verdict_not_yet" = "Not ideal yet.";
-"verdict_yes_title" = "Yes, it's for you";
-"verdict_maybe_title" = "It depends";
-"verdict_not_yet_title" = "Not yet";
-"verdict_yes_description" = "In your case, an electric car makes sense already today.";
-"verdict_maybe_description" = "It could make sense, but it depends on some conditions.";
-"verdict_not_yet_description" = "With these assumptions, maybe it's better to wait.";
-"verdict_subtitle_yes" = "You can switch today without changing your habits.";
-"verdict_subtitle_maybe" = "It's doable, but you'll need to be a bit intentional.";
-"verdict_subtitle_not_yet" = "Today it would feel limiting — but you're closer than you think.";
 "why" = "Why";
 "what_this_means" = "What this means";
 "impact_save_between" = "• You could save between €%d and €%d per year.";
@@ -294,9 +282,9 @@
 
 /* Share */
 "share_title" = "EVforME? – My EV Simulation";
-"share_verdict_yes" = "Verdict: Yes, EV works for you!";
-"share_verdict_maybe" = "Verdict: Yes, but with compromises.";
-"share_verdict_not_yet" = "Verdict: Not ideal yet.";
+"share_verdict_yes" = "Verdict: cheaper to run / pays off including purchase.";
+"share_verdict_maybe" = "Verdict: modest running savings or thin payback.";
+"share_verdict_not_yet" = "Verdict: with these inputs it doesn’t pay off (running costs or purchase).";
 "share_weekly_charges" = "Weekly charges: %d times";
 "share_yearly_savings" = "Yearly savings: €%d–€%d";
 "share_key_reasons" = "Key reasons:";
@@ -367,24 +355,24 @@
 "trip_profile_commuter_subtitle" = "~18,000 km/year, mostly urban stop-and-go.";
 "trip_profile_weekend_subtitle" = "~14,000 km/year with longer highway legs.";
 "purchase_prices_title" = "Purchase prices";
-"purchase_prices_verdict_note" = "Prefill values are an estimate (not an official list price): enter the real purchase price. They do not decide yes/no — the verdict stays on energy, road tax and maintenance.";
+"purchase_prices_verdict_note" = "Enter real prices. In “I’m buying”, the price difference (minus incentives) enters the verdict; in “Already mine” only running costs count.";
 "source_purchase_price_label" = "Current car (€) — enter the real price";
 "target_purchase_price_label" = "EV target (€) — enter the real price";
 "include_incentives_toggle" = "Include IT incentive estimate (off by default)";
 "include_incentives_hint" = "Off by default: 2025 MASE/PNRR rules (ISEE, scrappage, FUA) are not fully modellable here. Verify on the official site before enabling. Not legal advice.";
 "comparison_intent_section_title" = "What are you comparing?";
-"comparison_intent_purchase_title" = "I’m buying (list price + incentives)";
-"comparison_intent_purchase_subtitle" = "Shows a list-price payback estimate; the verdict still uses operating costs only (not the sticker price).";
+"comparison_intent_purchase_title" = "I’m buying (price + incentives)";
+"comparison_intent_purchase_subtitle" = "Also counts the purchase-price difference (minus any incentives you entered) over the chosen period.";
 "comparison_intent_owned_title" = "Already mine (running costs only)";
-"comparison_intent_owned_subtitle" = "Operating-cost comparison: energy, road tax, maintenance (a 10-year-old car costs more to keep). No list price in the yes/no.";
-"comparison_intent_owned_reason" = "Opex-only mode: list-price premium is treated as sunk cost.";
-"opex_savings_only_reason" = "About €%d/year less to run — no purchase break-even in this mode.";
+"comparison_intent_owned_subtitle" = "Running-cost comparison only: energy, road tax, maintenance, insurance. Purchase price is not included.";
+"comparison_intent_owned_reason" = "“Already mine” mode: only what it costs to keep them.";
+"opex_savings_only_reason" = "About €%d/year difference in running costs with these inputs.";
 "opex_savings_limited_reason" = "Limited operating savings (~€%d/year) with these inputs — no purchase premium in already-owned mode.";
 "incentives_included_reason" = "Includes ~€%d purchase-incentive estimate.";
 "incentives_transparency_note" = "Incentives are illustrative only — verify on the official MASE/MIMIT site (ISEE, scrappage, fund availability). Not added to the verdict unless you enable the toggle.";
 "sources_section_title" = "Where numbers come from";
 "source_catalog_note" = "Vehicle data: catalog bundled in the app (seed v%d, EEA/manufacturer sources). Prices: MIMIT + Eurostat.";
-"source_prices_note" = "Energy prices: refreshed on each app open from MIMIT (fuel) and Eurostat (electricity); cached if offline. You can still override sliders.";
+"source_prices_note" = "Energy prices: on each open the app tries MIMIT (fuel) and Eurostat (electricity); offline it uses cache or the data bundled in the app. You can still override sliders.";
 "history_section_title" = "Saved readouts";
 "history_empty" = "No saved scenarios yet. Run a simulation to pin one here.";
 "history_closed_hint" = "Compare past yes/maybe/not-yet runs.";
@@ -419,7 +407,6 @@
 "lead_saved_locally" = "Request kept on this device only — it was not sent (no contact channel configured).";
 "lead_send_unavailable" = "Contact form is not available right now — nothing was sent.";
 "lead_consent_required" = "Turn on consent to send your request.";
-"verdict_opex_only_under_headline" = "Yes/No is on running costs only (energy, tax, maintenance, insurance (estimate)). Purchase price is separate.";
 "lead_sent_remote" = "Request sent. An advisor will contact you.";
 "lead_send_failed" = "Couldn’t send. Please try again shortly.";
 "tco_extras_title" = "Insurance & residual value";
@@ -430,8 +417,8 @@
 "tco_residual_note" = "Residual = model estimate (depreciation rates are not official); break-even uses extra purchase cost, not residual.";
 "prices_fresh_just_now" = "Energy prices refreshed just now (MIMIT / Eurostat).";
 "prices_fresh_minutes_ago" = "Energy prices refreshed %d min ago.";
-"prices_fresh_cached" = "Using last cached energy prices (offline or source busy).";
-"prices_fresh_bundled" = "Using bundled energy prices until a live fetch succeeds.";
+"prices_fresh_as_of" = "Energy prices as of %@ (latest available)";
+"prices_fresh_offline_generic" = "Energy prices: using data already available in the app.";
 "live_activity_clear" = "Clear Lock Screen Live Activity";
 
 /* Error Handling */
@@ -714,3 +701,25 @@
 "last_comparison_data_changed_cheaper" = "Data changed — with these numbers your current car stays cheaper to run.";
 "calculation_ev_formula_full" = "%d km/year × %.3f kWh/km × ~€%.2f/kWh (mix) × area %.2f × trip %.2f × scenario %.2f → energy €%.0f; opex €%.0f/year";
 "deep_dive_costs_takeaway_if_saving" = "With these numbers the EV has lower running costs over time";
+"verdict_owned_yes_title" = "Cheaper to run";
+"verdict_owned_maybe_title" = "A little cheaper to run";
+"verdict_owned_roughly_even_title" = "Roughly even";
+"verdict_owned_not_yet_title" = "Costs more to run";
+"verdict_owned_yes_description" = "With these inputs the EV is clearly cheaper to run than your current car. Purchase price is not considered.";
+"verdict_owned_maybe_description" = "Modest running-cost savings: different energy prices or km can change the picture.";
+"verdict_owned_roughly_even_description" = "The running-cost gap is under about €10/month: with these inputs there is no clear advantage.";
+"verdict_owned_not_yet_description" = "With these inputs your current car is cheaper to run.";
+"verdict_under_headline_owned" = "Running costs only (energy, road tax, maintenance, estimated insurance). Purchase price is not included.";
+"verdict_purchase_yes_title" = "Pays off, purchase included";
+"verdict_purchase_maybe_title" = "Pays back, barely";
+"verdict_purchase_roughly_even_title" = "Roughly even";
+"verdict_purchase_not_yet_title" = "Doesn’t pay back in %d years";
+"verdict_purchase_yes_description" = "Over %d years you save about €%d in running costs. The price difference after incentives you entered is €%d: it pays back in about %@ years.";
+"verdict_purchase_maybe_description" = "Over %d years you save about €%d in running costs. The price difference after incentives you entered is €%d: it pays back in about %@ years — thin margin.";
+"verdict_purchase_roughly_even_description" = "Over %d years, running-cost savings and the price difference nearly cancel out.";
+"verdict_purchase_not_yet_description" = "Over %d years you save about €%d in running costs, but the EV costs €%d more (after incentives you entered): about €%d still against you.";
+"verdict_under_headline_purchase" = "Running costs over %d years plus the purchase-price difference (minus incentives entered).";
+"verdict_proof_breakeven_beyond_years" = "beyond %d years";
+"verdict_roughly_even_assumption" = "“Roughly even” = gap under ~€10/month; verdict thresholds are an app choice, not from an external source.";
+"verdict_ai_fallback_roughly_even" = "With your km (%d) and these prices, running costs are roughly even: there is no clear advantage.";
+"share_verdict_roughly_even" = "Verdict: roughly even.";

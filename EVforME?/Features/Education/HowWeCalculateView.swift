@@ -33,6 +33,12 @@ struct HowWeCalculateView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("how_we_calculate_model_estimates")
 
+                    Text(L10n.verdictRoughlyEvenAssumption)
+                        .font(Typography.readingCaption)
+                        .foregroundStyle(Color.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("how_we_calculate_roughly_even")
+
                     Text(L10n.consumptionRealWorldNote)
                         .font(Typography.readingCaption)
                         .foregroundStyle(Color.secondaryText)

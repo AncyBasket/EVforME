@@ -43,11 +43,13 @@ struct AccessibilityHelper {
     static func verdictDescription(verdict: EVVerdict) -> String {
         switch verdict {
         case .yes:
-            return "Verdetto positivo: il passaggio a EV è conveniente"
+            return "Verdetto positivo: costi di gestione a favore dell’elettrica"
         case .maybe:
-            return "Verdetto incerto: il passaggio a EV potrebbe essere conveniente"
+            return "Verdetto incerto: vantaggio di gestione modesto"
+        case .roughlyEven:
+            return "Verdetto pari: differenza di gestione trascurabile"
         case .notYet:
-            return "Verdetto negativo: il passaggio a EV non è ancora conveniente"
+            return "Verdetto negativo: l’auto attuale costa meno da gestire"
         }
     }
 }

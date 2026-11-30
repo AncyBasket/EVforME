@@ -659,6 +659,12 @@ final class EVSimulator {
             ownershipYears: input.ownershipYears,
             comparisonIntent: input.comparisonIntent
         )
+        let paybackYears = input.comparisonIntent == .consideringPurchase
+            ? VerdictEngine.paybackYears(
+                netPurchasePremiumEUR: purchasePremium,
+                yearlyDelta: yearlySavings
+            )
+            : nil
 
         AppLogger.shared.info(
             "Simulation complete: verdict=\(verdict.rawValue), savings=\(String(format: "%.2f", yearlySavings))€/year",
@@ -694,13 +700,11 @@ final class EVSimulator {
         if input.sourceConsumptionOverrideLPer100Km != nil || input.targetEnergyOverrideKWhPer100Km != nil {
             reasons.append(L10n.stickerOverrideAppliedReason)
         }
-        // Verdetto = solo gestione; il listino (se presente) è solo nota a parte.
         if yearlySavings > 50 {
             reasons.append(L10n.opexSavingsOnlyReason(Int(yearlySavings)))
         } else if input.comparisonIntent == .consideringPurchase {
             reasons.append(L10n.breakEvenNotReachedReason)
         } else {
-            // Già posseduta: niente “maggior costo di acquisto” — solo opex.
             reasons.append(
                 yearlySavings > 0
                     ? L10n.opexSavingsLimitedReason(Int(yearlySavings))
@@ -752,7 +756,11 @@ final class EVSimulator {
             fearReality: fears,
             yearlyComparison: yearlyComparison,
             sourceYearlyBreakdown: result.sourceBreakdown,
-            targetYearlyBreakdown: result.targetBreakdown
+            targetYearlyBreakdown: result.targetBreakdown,
+            comparisonIntent: input.comparisonIntent,
+            ownershipYears: max(1, input.ownershipYears),
+            netPurchasePremiumEUR: purchasePremium,
+            paybackYears: paybackYears
         )
     }
 

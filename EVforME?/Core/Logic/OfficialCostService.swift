@@ -3,10 +3,17 @@
 //  EVforME?
 //
 //  Prezzi energia aggiornati all’apertura app da fonti pubbliche IT/EU.
-//  Fallback: ultima cache → JSON in bundle.
+//  Fallback: ultima cache → JSON in bundle. Errori di rete: silenziosi.
 //
 
 import Foundation
+
+/// Provenienza dei prezzi energia in uso.
+enum EnergyCostsOrigin: Equatable {
+    case live(Date)
+    case cache(updatedAt: String?)
+    case bundle(updatedAt: String?)
+}
 
 final class OfficialCostService {
     static let shared = OfficialCostService()
@@ -20,36 +27,58 @@ final class OfficialCostService {
         static let mimitFetchedDay = "evforme.mimit.csv.fetchedDay"
     }
 
-    private let defaults = UserDefaults.standard
-    private let session: URLSession = {
+    private let defaults: UserDefaults
+    private let session: URLSession
+    /// When true, XCTest hosts still hit the injected session (for offline stubs).
+    private let allowNetworkUnderXCTest: Bool
+
+    private(set) var lastOrigin: EnergyCostsOrigin = .bundle(updatedAt: nil)
+
+    private init() {
+        defaults = .standard
+        allowNetworkUnderXCTest = false
         let config = URLSessionConfiguration.ephemeral
         config.timeoutIntervalForRequest = 25
         config.timeoutIntervalForResource = 45
-        config.waitsForConnectivity = true
-        return URLSession(configuration: config)
-    }()
+        // Offline: fail fast → cache/bundle (no long hang).
+        config.waitsForConnectivity = false
+        session = URLSession(configuration: config)
+    }
 
-    private init() {}
+    /// Init interno per i test (sessione/defaults iniettati).
+    init(session: URLSession, defaults: UserDefaults, allowNetworkUnderXCTest: Bool) {
+        self.session = session
+        self.defaults = defaults
+        self.allowNetworkUnderXCTest = allowNetworkUnderXCTest
+    }
 
     /// Sempre: override API (opz.) → fonti pubbliche → cache → bundle.
     /// MIMIT CSV: al massimo 1 download/giorno (cache file + ETag/If-Modified-Since).
     func fetchLatest() async -> OfficialEnergyCosts? {
-        // Under XCTest the app host also launches; skip huge MIMIT CSV to avoid
-        // flaky malloc crashes on older simulator runtimes (e.g. iOS 18.x).
+        // Under XCTest the app host also launches; skip huge MIMIT CSV by default
+        // to avoid flaky malloc crashes on older simulator runtimes (e.g. iOS 18.x).
         let underXCTest = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        let allowNetwork = !underXCTest || allowNetworkUnderXCTest
 
-        if !underXCTest, let api = await fetchLegacyAPIOverride() {
+        if allowNetwork, let api = await fetchLegacyAPIOverride() {
             persistCache(api)
+            lastOrigin = .live(Date())
             return api
         }
-        if !underXCTest, let live = await fetchFromPublicSources() {
+        if allowNetwork, let live = await fetchFromPublicSources() {
             persistCache(live)
+            lastOrigin = .live(Date())
             return live
         }
         if let cached = loadCache() {
+            lastOrigin = .cache(updatedAt: cached.updatedAt)
             return cached
         }
-        return loadBundled()
+        if let bundled = loadBundled() {
+            lastOrigin = .bundle(updatedAt: bundled.updatedAt)
+            return bundled
+        }
+        return nil
     }
 
     private var mimitCSVCacheURL: URL {
@@ -79,18 +108,73 @@ final class OfficialCostService {
         let cached = loadCache()
         let bundled = loadBundled()
         switch (cached, bundled) {
-        case (nil, let b):
+        case (nil, let b?):
+            lastOrigin = .bundle(updatedAt: b.updatedAt)
             return b
         case (let c?, nil):
+            lastOrigin = .cache(updatedAt: c.updatedAt)
             return c
         case (let c?, let b?):
             if Self.isUpdatedAt(b.updatedAt, newerThan: c.updatedAt) {
+                lastOrigin = .bundle(updatedAt: b.updatedAt)
                 return b
             }
+            lastOrigin = .cache(updatedAt: c.updatedAt)
             return c
         case (nil, nil):
             return nil
         }
+    }
+
+    /// Data `updatedAt` ISO → stringa locale medium (solo data).
+    static func formatUpdatedAtForDisplay(_ updatedAt: String?) -> String? {
+        guard let updatedAt, !updatedAt.isEmpty else { return nil }
+        let parsed = parseUpdatedAt(updatedAt)
+        guard let parsed else { return nil }
+        let formatter = DateFormatter()
+        formatter.locale = .current
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .none
+        return formatter.string(from: parsed)
+    }
+
+    /// Label discreta per InputView in base a `lastOrigin`.
+    static func freshnessLabel(for origin: EnergyCostsOrigin, now: Date = Date()) -> String {
+        switch origin {
+        case .live(let date):
+            let minutes = Int(now.timeIntervalSince(date) / 60)
+            if minutes < 2 {
+                return L10n.pricesFreshJustNow
+            }
+            if minutes < 24 * 60 {
+                return L10n.pricesFreshMinutesAgo(minutes)
+            }
+            if let formatted = formatUpdatedAtForDisplay(
+                ISO8601DateFormatter().string(from: date)
+            ) {
+                return L10n.pricesFreshAsOf(formatted)
+            }
+            return L10n.pricesFreshOfflineGeneric
+        case .cache(let updatedAt), .bundle(let updatedAt):
+            if let formatted = formatUpdatedAtForDisplay(updatedAt) {
+                return L10n.pricesFreshAsOf(formatted)
+            }
+            return L10n.pricesFreshOfflineGeneric
+        }
+    }
+
+    private static func parseUpdatedAt(_ raw: String) -> Date? {
+        let withFrac = ISO8601DateFormatter()
+        withFrac.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        if let d = withFrac.date(from: raw) { return d }
+        let plain = ISO8601DateFormatter()
+        plain.formatOptions = [.withInternetDateTime]
+        if let d = plain.date(from: raw) { return d }
+        // Bundle: "2026-10-19T00:00:00+00:00" — some parsers need timezone colon fix
+        let posix = DateFormatter()
+        posix.locale = Locale(identifier: "en_US_POSIX")
+        posix.dateFormat = "yyyy-MM-dd'T'HH:mm:ssXXXXX"
+        return posix.date(from: raw)
     }
 
     private static func isUpdatedAt(_ lhs: String?, newerThan rhs: String?) -> Bool {
@@ -108,7 +192,7 @@ final class OfficialCostService {
             let (data, response) = try await session.data(from: url)
             guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode) else {
                 let statusCode = (response as? HTTPURLResponse)?.statusCode ?? 0
-                ErrorHandler.shared.handleAppError(
+                ErrorHandler.shared.recordSilently(
                     .serverError(statusCode),
                     context: .network
                 )
@@ -116,13 +200,13 @@ final class OfficialCostService {
             }
             return try JSONDecoder().decode(OfficialEnergyCosts.self, from: data)
         } catch let urlError as URLError {
-            ErrorHandler.shared.handleAppError(
+            ErrorHandler.shared.recordSilently(
                 urlError.toAppError,
                 context: .network
             )
             return nil
         } catch {
-            ErrorHandler.shared.handle(
+            ErrorHandler.shared.recordSilently(
                 error,
                 context: .network
             )
@@ -191,7 +275,7 @@ final class OfficialCostService {
             }
 
             guard (200...299).contains(http.statusCode) else {
-                ErrorHandler.shared.handleAppError(.fuelPriceFetchFailed, context: .network)
+                ErrorHandler.shared.recordSilently(.fuelPriceFetchFailed, context: .network)
                 return await parseMIMITMediansFromDiskFallback(cacheURL)
             }
 
@@ -205,10 +289,10 @@ final class OfficialCostService {
             defaults.set(day, forKey: Keys.mimitFetchedDay)
             return await parseMIMITMediansOffMain(data)
         } catch let urlError as URLError {
-            ErrorHandler.shared.handleAppError(urlError.toAppError, context: .network)
+            ErrorHandler.shared.recordSilently(urlError.toAppError, context: .network)
             return await parseMIMITMediansFromDiskFallback(cacheURL)
         } catch {
-            ErrorHandler.shared.handle(error, context: .network)
+            ErrorHandler.shared.recordSilently(error, context: .network)
             return await parseMIMITMediansFromDiskFallback(cacheURL)
         }
     }
@@ -299,7 +383,7 @@ final class OfficialCostService {
             let (data, response) = try await session.data(from: url)
             guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode) else {
                 let statusCode = (response as? HTTPURLResponse)?.statusCode ?? 0
-                ErrorHandler.shared.handleAppError(
+                ErrorHandler.shared.recordSilently(
                     .serverError(statusCode),
                     context: .network
                 )
@@ -307,13 +391,13 @@ final class OfficialCostService {
             }
             return try parseEurostatElectricity(data)
         } catch let urlError as URLError {
-            ErrorHandler.shared.handleAppError(
+            ErrorHandler.shared.recordSilently(
                 urlError.toAppError,
                 context: .network
             )
             return nil
         } catch {
-            ErrorHandler.shared.handle(
+            ErrorHandler.shared.recordSilently(
                 error,
                 context: .network
             )

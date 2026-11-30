@@ -119,11 +119,11 @@ enum TripProfile: String, CaseIterable, Identifiable {
     }
 }
 
-/// Modalità di confronto. Il sì/no è sempre opex-only; “sto comprando” aggiunge solo stima payback listino.
+/// Modalità di confronto: «Già mie» = solo gestione; «Sto comprando» = gestione + premium d’acquisto netto.
 enum ComparisonIntent: String, CaseIterable, Identifiable {
-    /// Extra: stima payback listino (non decide il verdetto).
+    /// Conta anche la differenza di prezzo d’acquisto (meno incentivi) sul periodo.
     case consideringPurchase
-    /// Default: solo costi di gestione; usata più cara da tenere (età).
+    /// Solo costi di gestione (energia, bollo, manutenzione, assicurazione).
     case alreadyOwned
 
     var id: String { rawValue }
@@ -170,7 +170,7 @@ struct UserInput {
     var targetPurchasePrice: Double
     /// Include stima incentivi IT (bonus acquisto + esenzione bollo già nei seed EV).
     var includeIncentives: Bool
-    /// Compra nuovo vs già possedute (opex only).
+    /// Compra nuovo (gestione + premium) vs già possedute (solo gestione).
     var comparisonIntent: ComparisonIntent
     /// Profilo tragitti tipici.
     var tripProfile: TripProfile
