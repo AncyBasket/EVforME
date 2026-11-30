@@ -884,17 +884,17 @@ struct InputView: View {
         guard userInput.usesItalianOfficialEnergyDefaults else {
             return L10n.nonItalyEnterPricesHint
         }
-        guard let date = OfficialCostService.shared.lastSuccessfulFetchDate else {
-            return L10n.pricesFreshBundled
+        let origin = OfficialCostService.shared.lastOrigin
+        switch origin {
+        case .live:
+            return OfficialCostService.freshnessLabel(for: origin)
+        case .cache, .bundle:
+            // Se ancora default (nessun refresh), allinea a cache/bundle.
+            if case .bundle(let updatedAt) = origin, updatedAt == nil {
+                _ = OfficialCostService.shared.cachedOrBundledCosts()
+            }
+            return OfficialCostService.freshnessLabel(for: OfficialCostService.shared.lastOrigin)
         }
-        let minutes = Int(Date().timeIntervalSince(date) / 60)
-        if minutes < 2 {
-            return L10n.pricesFreshJustNow
-        }
-        if minutes < 24 * 60 {
-            return L10n.pricesFreshMinutesAgo(minutes)
-        }
-        return L10n.pricesFreshCached
     }
 
     private func handleMarketChange(from oldMarket: AppMarket, to newMarket: AppMarket) {
@@ -949,15 +949,18 @@ struct InputView: View {
     private var dataUpdatedBadgeLabel: String {
         let energyDate = OfficialCostService.shared.lastSuccessfulFetchDate
         let incentivesDate = ItalianIncentivesService.shared.lastSuccessfulFetchDate
-        let best = [energyDate, incentivesDate].compactMap { $0 }.max()
-        guard let best else {
-            return L10n.dataUpdatedBadgeBundled
+        if let best = [energyDate, incentivesDate].compactMap({ $0 }).max() {
+            let formatter = DateFormatter()
+            formatter.locale = .current
+            formatter.dateStyle = .medium
+            formatter.timeStyle = .short
+            return L10n.dataUpdatedBadgeAt(formatter.string(from: best))
         }
-        let formatter = DateFormatter()
-        formatter.locale = .current
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .short
-        return L10n.dataUpdatedBadgeAt(formatter.string(from: best))
+        if let costs = OfficialCostService.shared.cachedOrBundledCosts(),
+           let formatted = OfficialCostService.formatUpdatedAtForDisplay(costs.updatedAt) {
+            return L10n.pricesFreshAsOf(formatted)
+        }
+        return L10n.dataUpdatedBadgeBundled
     }
 
     private func refreshHistoryState() {

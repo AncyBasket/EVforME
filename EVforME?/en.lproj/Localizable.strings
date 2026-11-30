@@ -382,7 +382,7 @@
 "incentives_transparency_note" = "Incentives are illustrative only — verify on the official MASE/MIMIT site (ISEE, scrappage, fund availability). Not added to the verdict unless you enable the toggle.";
 "sources_section_title" = "Where numbers come from";
 "source_catalog_note" = "Vehicle data: catalog bundled in the app (seed v%d, EEA/manufacturer sources). Prices: MIMIT + Eurostat.";
-"source_prices_note" = "Energy prices: refreshed on each app open from MIMIT (fuel) and Eurostat (electricity); cached if offline. You can still override sliders.";
+"source_prices_note" = "Energy prices: on each open the app tries MIMIT (fuel) and Eurostat (electricity); offline it uses cache or the data bundled in the app. You can still override sliders.";
 "history_section_title" = "Saved readouts";
 "history_empty" = "No saved scenarios yet. Run a simulation to pin one here.";
 "history_closed_hint" = "Compare past yes/maybe/not-yet runs.";
@@ -428,8 +428,8 @@
 "tco_residual_note" = "Residual = model estimate (depreciation rates are not official); break-even uses extra purchase cost, not residual.";
 "prices_fresh_just_now" = "Energy prices refreshed just now (MIMIT / Eurostat).";
 "prices_fresh_minutes_ago" = "Energy prices refreshed %d min ago.";
-"prices_fresh_cached" = "Using last cached energy prices (offline or source busy).";
-"prices_fresh_bundled" = "Using bundled energy prices until a live fetch succeeds.";
+"prices_fresh_as_of" = "Energy prices as of %@ (latest available)";
+"prices_fresh_offline_generic" = "Energy prices: using data already available in the app.";
 "live_activity_clear" = "Clear Lock Screen Live Activity";
 
 /* Error Handling */

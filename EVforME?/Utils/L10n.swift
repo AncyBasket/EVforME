@@ -796,8 +796,8 @@ enum L10n {
     static var tcoResidualNote: String { string("tco_residual_note") }
     static var pricesFreshJustNow: String { string("prices_fresh_just_now") }
     static func pricesFreshMinutesAgo(_ minutes: Int) -> String { format("prices_fresh_minutes_ago", minutes) }
-    static var pricesFreshCached: String { string("prices_fresh_cached") }
-    static var pricesFreshBundled: String { string("prices_fresh_bundled") }
+    static func pricesFreshAsOf(_ date: String) -> String { format("prices_fresh_as_of", date) }
+    static var pricesFreshOfflineGeneric: String { string("prices_fresh_offline_generic") }
 
     // MARK: - Kit Italia 1.2
     static var italyKitCostsTitle: String { string("italy_kit_costs_title") }
