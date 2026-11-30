@@ -226,7 +226,9 @@
 "deep_dive_section_title" = "Deep dive";
 "deep_dive_section_closed" = "Numbers, environment, battery and incentives";
 "subsection_where_numbers_title" = "Where the numbers come from";
-"subsection_where_numbers_body" = "Consumptions from the selected vehicle catalog (WLTP where available). Maintenance depends on country, with Consumer Reports mileage curves. Tax: Italian road-tax estimate where it applies. Scenarios only change energy and maintenance.";
+"subsection_where_numbers_body" = "Consumptions from the selected vehicle catalog (WLTP where available; NEDC for some older cars). On-road use is usually higher — see the ICCT note below. Maintenance depends on country, with Consumer Reports mileage curves. Tax: Italian road-tax estimate where it applies. Scenarios only change energy and maintenance.";
+"consumption_real_world_note" = "Type-approval figures (WLTP; NEDC for older cars) are lab values. On the road, average use is higher: for WLTP ICE and hybrids about +19% in 2023 (ICCT, OBFCM data, June 2026); for plug-ins about five times the official value. If you know your real consumption, enter it.";
+"consumption_real_world_link_title" = "ICCT source (June 2026)";
 "subsection_environment_title" = "Environmental impact";
 "subsection_environment_body" = "A combustion car emits CO₂ at the tailpipe; an EV shifts emissions to the grid electricity mix (well-to-wheel). The benefit depends on how much you drive and the carbon intensity of power — compare official ISPRA / EEA grid figures, not fixed marketing numbers.";
 "subsection_battery_title" = "Battery and lifespan";

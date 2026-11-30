@@ -373,6 +373,8 @@ enum L10n {
     static var deepDiveSectionClosed: String { string("deep_dive_section_closed") }
     static var subsectionWhereNumbersTitle: String { string("subsection_where_numbers_title") }
     static var subsectionWhereNumbersBody: String { string("subsection_where_numbers_body") }
+    static var consumptionRealWorldNote: String { string("consumption_real_world_note") }
+    static var consumptionRealWorldLinkTitle: String { string("consumption_real_world_link_title") }
     static var subsectionEnvironmentTitle: String { string("subsection_environment_title") }
     static var subsectionEnvironmentBody: String { string("subsection_environment_body") }
     static var subsectionBatteryTitle: String { string("subsection_battery_title") }

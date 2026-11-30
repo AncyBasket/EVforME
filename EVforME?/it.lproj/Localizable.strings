@@ -246,7 +246,9 @@
 "deep_dive_section_title" = "Approfondimenti";
 "deep_dive_section_closed" = "Numeri, ambiente, batteria e incentivi";
 "subsection_where_numbers_title" = "Da dove vengono i numeri";
-"subsection_where_numbers_body" = "Consumi da catalogo del veicolo scelto (WLTP dove disponibile). Manutenzione: dipende dal paese (IT Quattroruote/SicurAUTO; DE Tec Alliance; UK Clear Vehicle Data; US DOE/ANL), con curva chilometri Consumer Reports. Tasse: stima bollo IT dove applica. Gli scenari modificano solo energia e manutenzione.";
+"subsection_where_numbers_body" = "Consumi da catalogo del veicolo scelto (WLTP dove disponibile; NEDC per alcune auto più vecchie). Su strada di solito si consuma di più: vedi la nota ICCT sotto. Manutenzione: dipende dal paese (IT Quattroruote/SicurAUTO; DE Tec Alliance; UK Clear Vehicle Data; US DOE/ANL), con curva chilometri Consumer Reports. Tasse: stima bollo IT dove applica. Gli scenari modificano solo energia e manutenzione.";
+"consumption_real_world_note" = "I consumi omologati (WLTP; NEDC per le auto più vecchie) sono misurati in laboratorio. Su strada si consuma in media di più: per le auto termiche e ibride WLTP circa +19% nel 2023 (ICCT, dati OBFCM, giugno 2026); per le plug-in circa cinque volte il valore ufficiale. Se conosci i tuoi consumi reali, inseriscili.";
+"consumption_real_world_link_title" = "Fonte ICCT (giugno 2026)";
 "subsection_environment_title" = "Impatto ambientale";
 "subsection_environment_body" = "Un’auto a combustione emette CO₂ allo scarico; un’EV sposta le emissioni sul mix elettrico della rete (well-to-wheel). Il beneficio dipende dai km percorsi e dall’intensità di carbonio dell’elettricità — confronta i dati ufficiali ISPRA / EEA sul mix nazionale, non cifre fisse di marketing.";
 "subsection_battery_title" = "Batteria e vita utile";
