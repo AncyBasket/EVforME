@@ -12,7 +12,7 @@ https://ancybasket.github.io/EVforME/privacy/
 |------|--------|
 | Name | `EVforME?` |
 | Subtitle | `Conviene passare all'EV?` |
-| Keywords | `elettrica,EV,PHEV,costi,bollo,incentivi,colonnine,ricarica,TCO,Italia` |
+| Keywords | `elettrica,EV,PHEV,costi,bollo,incentivi,colonnine,ricarica,confronto,Italia` |
 | Categories | Lifestyle + Utilities |
 | Price | Free |
 | Support URL | TODO — interim https://github.com/AncyBasket/EVforME/issues |
