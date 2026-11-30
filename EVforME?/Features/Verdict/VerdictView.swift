@@ -225,7 +225,7 @@ struct VerdictView: View {
         .onAppear(perform: runAppearAnimation)
         .onAppear {
             GrowthTracker.shared.track(.verdictShown, [
-                "verdict": currentResult.verdict.title,
+                "verdict": currentResult.headline.title,
                 "scenario": selectedScenario.title,
             ])
             WidgetSnapshotStore.save(from: currentResult, input: userInput)
@@ -447,6 +447,7 @@ struct VerdictView: View {
 
     private func verdictHeader(result: SimulationResult) -> some View {
         let tint = verdictTint(result.verdict)
+        let headline = result.headline
         let source = VehicleCatalogService.shared.vehicle(by: userInput.sourceVehicleId)
         let target = VehicleCatalogService.shared.vehicle(by: userInput.targetVehicleId)
 
@@ -455,20 +456,20 @@ struct VerdictView: View {
                 .fill(tint)
                 .frame(width: 56, height: 5)
 
-            Text(result.verdict.title)
+            Text(headline.title)
                 .font(Typography.verdictTitle)
                 .foregroundColor(.ink)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
                 .minimumScaleFactor(0.72)
 
-            Text(L10n.verdictOpexOnlyUnderHeadline)
+            Text(headline.underHeadline)
                 .font(Typography.readingCaption.weight(.semibold))
                 .foregroundColor(.secondaryText)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Text(result.verdict.description)
+            Text(headline.description)
                 .font(Typography.readingIntro)
                 .foregroundColor(.secondaryText)
                 .multilineTextAlignment(.leading)
@@ -508,7 +509,7 @@ struct VerdictView: View {
                     .frame(width: 1)
                     .padding(.vertical, 4)
                 verdictProofMetric(
-                    value: result.breakEvenMonths.map { L10n.verdictProofBreakEvenValue($0) } ?? "—",
+                    value: breakEvenProofValue(for: result),
                     label: L10n.verdictProofBreakEvenLabel
                 )
             }
@@ -533,19 +534,28 @@ struct VerdictView: View {
         .accessibilityAddTraits(.isHeader)
         .accessibilityLabel(
             [
-                result.verdict.title,
-                result.verdict.description,
+                headline.title,
+                headline.description,
                 result.hasPartialBolloTotal ? L10n.partialTotalBolloUnknown : "",
                 L10n.verdictProofMoneyValue(for: result.yearlySavingsRange),
                 L10n.verdictProofMoneyLabel(for: result.yearlySavingsRange),
                 result.weeklyCharges.map { "\($0)×" } ?? L10n.chargesUnavailableShort,
                 L10n.verdictProofChargesLabel,
-                result.breakEvenMonths.map { L10n.verdictProofBreakEvenValue($0) } ?? "",
+                breakEvenProofValue(for: result),
                 L10n.verdictTrustStrip
             ]
             .filter { !$0.isEmpty }
             .joined(separator: ". ")
         )
+    }
+
+    private func breakEvenProofValue(for result: SimulationResult) -> String {
+        if result.comparisonIntent == .consideringPurchase,
+           let payback = result.paybackYears,
+           payback > Double(max(1, result.ownershipYears)) {
+            return L10n.verdictProofBreakEvenBeyondYears(max(1, result.ownershipYears))
+        }
+        return result.breakEvenMonths.map { L10n.verdictProofBreakEvenValue($0) } ?? "—"
     }
 
     private func verdictProofMetric(value: String, label: String) -> some View {
@@ -569,6 +579,7 @@ struct VerdictView: View {
         switch verdict {
         case .yes: return .accent
         case .maybe: return .warning
+        case .roughlyEven: return .secondaryText
         case .notYet: return .secondaryText
         }
     }
@@ -634,6 +645,7 @@ struct VerdictView: View {
         return VStack(alignment: .leading, spacing: 12) {
             assumptionRow(text: L10n.assumptionCalculationsEstimates)
             assumptionRow(text: L10n.assumptionModelEstimatesNote)
+            assumptionRow(text: L10n.verdictRoughlyEvenAssumption)
             assumptionRow(text: L10n.purchasePricesVerdictNote)
             if userInput.comparisonIntent == .consideringPurchase, let months = currentResult.breakEvenMonths {
                 assumptionRow(text: L10n.breakEvenMonthsReason(months))
