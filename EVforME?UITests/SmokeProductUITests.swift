@@ -39,7 +39,7 @@ final class SmokeProductUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchEnvironment["UITEST_PRESET_VEHICLES"] = "1"
         app.launchArguments += ["-UITesting", "-DisableAnimations"]
-        app.launch()
+        app.launchForUITest()
 
         dismissQuickStartIfNeeded(app)
         dismissSystemAlertsIfNeeded(app)
@@ -306,7 +306,7 @@ final class SmokeProductUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchEnvironment["UITEST_PRESET_VEHICLES"] = "1"
         app.launchEnvironment["UITEST_OPEN_CHARGING_MAP"] = "1"
-        app.launch()
+        app.launchForUITest()
         dismissQuickStartIfNeeded(app)
         dismissSystemAlertsIfNeeded(app)
 
@@ -413,7 +413,7 @@ final class SmokeProductUITests: XCTestCase {
         app.launchEnvironment["UITEST_PRESET_VEHICLES"] = "1"
         app.launchArguments += ["-UITesting", "-DisableAnimations"]
         XCUIDevice.shared.orientation = .portrait
-        app.launch()
+        app.launchForUITest()
         dismissQuickStartIfNeeded(app)
         dismissSystemAlertsIfNeeded(app)
         let workshop = firstExistingButton(app, labels: ["Banco", "Workshop", "Bench"], timeout: 10)
@@ -440,7 +440,7 @@ final class SmokeProductUITests: XCTestCase {
             "-UIPreferredContentSizeCategoryName",
             "UICTContentSizeCategoryAccessibilityXXXL",
         ]
-        app.launch()
+        app.launchForUITest()
 
         dismissQuickStartIfNeeded(app)
         dismissSystemAlertsIfNeeded(app)
