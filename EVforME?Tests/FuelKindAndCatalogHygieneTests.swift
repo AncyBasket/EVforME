@@ -1268,7 +1268,9 @@ final class FuelKindAndCatalogHygieneTests: XCTestCase {
             bookletPowerKwP2: 100,
             italianRegion: .otherUnknown
         )
-        XCTAssertFalse(unknown.isKnown)
+        // otherUnknown usa stima nazionale (2,58 × 100 × 1/4), non più «non stimabile».
+        XCTAssertTrue(unknown.isKnown)
+        XCTAssertEqual(unknown.amount, 64.50, accuracy: 0.01)
 
         // VdA: EV immatricolata 2019 → 8 anni esenzione (età 7 nel 2026 ancora 0).
         let vda = OwnershipCostEstimates.bolloPerYearDetail(

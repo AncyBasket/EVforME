@@ -366,12 +366,20 @@ final class HowWeCalculateExplainerTests: XCTestCase {
 
         let age = max(0, refYear - ev.year)
         let exemptYears = ItalianRegion.lazio.evExemptionYears(forVehicleYear: ev.year)
+        let rate = try XCTUnwrap(ItalianRegion.lazio.evBolloEURPerKw)
+        let yearlyPost = (rate * 100 * 0.25 * 100).rounded() / 100 // 71,00
         if age < exemptYears {
             XCTAssertEqual(evBlock.bolloThisYearEUR, 0, accuracy: 1e-9)
             XCTAssertGreaterThan(evBlock.bolloAverageEUR, 0, "Post-exemption years pull average above 0")
-            // Esempio tipico ref 2026: media ≈ 56,80 €/anno (4/5 × 71).
-            XCTAssertEqual(refYear, 2026, "setUp pins referenceCalendarYearProvider to 2026")
-            XCTAssertEqual(evBlock.bolloAverageEUR, 56.8, accuracy: 0.05)
+            // Media orizzonte = anni post-esenzione / ownershipYears × tariffa annuale.
+            let ownershipYears = max(1, evInput.ownershipYears)
+            var payingYears = 0
+            for offset in 0..<ownershipYears {
+                let yearAge = max(0, (refYear + offset) - ev.year)
+                if yearAge >= exemptYears { payingYears += 1 }
+            }
+            let expectedAvg = (Double(payingYears) * yearlyPost) / Double(ownershipYears)
+            XCTAssertEqual(evBlock.bolloAverageEUR, expectedAvg, accuracy: 0.05)
         }
 
         // Termica Molise: media = dettaglio (tariffa stabile sull’orizzonte).

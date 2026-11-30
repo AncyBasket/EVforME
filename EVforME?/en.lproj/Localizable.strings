@@ -686,12 +686,14 @@
 "phev_weighted_energy_note" = "WLTP weighted electric consumption: electricity cost may be understated.";
 "italian_region_label" = "Region (road tax)";
 "italian_region_unspecified" = "Not set (national estimate €2.58/kW)";
-"italian_region_other_unknown" = "Other region (EV road tax not estimated)";
+"italian_region_other_unknown" = "Other region (national estimate)";
 "italian_region_hint" = "ACI/regional 2026 tariffs. Lombardy/Piedmont: permanent EV exemption. Thermal: regional tariff only when cited in-app; otherwise national estimate.";
 "italian_region_bollo_note_molise" = "Regione Molise — Road tax (tariff in force since 2016 + regional FAQ): EV €2.76/kW × 1/4 after 5 years; thermal Euro 4–6 €2.76 ≤100 kW + €4.14 above; bifuel LPG/CNG–petrol €2.76 flat (also >100 kW); exclusive CNG −75% (FAQ); exclusive LPG full rate. Needs P.2 (or catalog kW): without it, national list-price road tax is still used.";
 "italian_region_bollo_note_bolzano" = "EV: €1.96/kW Euro 6 (€1.99 Euro 0–5 not modelled).";
+"italian_region_bollo_note_trento" = "EV: €1.96/kW Euro 6 (ACI Trento 2026 tariff); Euro 4–5 not modelled without Euro class.";
 "italian_region_bollo_note_sicilia" = "EV: ACI Sicily “a prescindere”: 1/4 of €2.58/kW (petrol scale).";
 "italian_region_bollo_note_valledaosta" = "EV: 8-year exemption if first registration ≥2019 (ACI Valle d’Aosta 2026).";
+"italian_region_bollo_note_national_estimate" = "EV road tax: national estimate €2.58/kW × 1/4 after 5 years (regional Euro 4–6 rate not cited in-app).";
 "italian_region_bollo_note_national_thermal" = "Thermal road tax: national estimate €2.58/€3.87 per kW (Euro 4–6) — no cited 2026 regional tariff in-app for this region.";
 "partial_total_bollo_unknown" = "Partial total (road tax not estimated)";
 "italy_kit_bollo_both_unknown" = "Road tax: current and electrified not estimated (missing booklet P.2)";

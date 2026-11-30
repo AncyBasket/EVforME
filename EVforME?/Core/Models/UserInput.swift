@@ -143,7 +143,7 @@ enum ComparisonIntent: String, CaseIterable, Identifiable {
     }
 
     /// Default prodotto: confronto sulla gestione (età/manutenzione), non sul listino.
-    static func suggested(sourceYear: Int, targetYear: Int, referenceYear: Int = Calendar.current.component(.year, from: Date())) -> ComparisonIntent {
+    static func suggested(sourceYear: Int, targetYear: Int, referenceYear: Int = Defaults.referenceCalendarYear) -> ComparisonIntent {
         _ = sourceYear
         _ = targetYear
         _ = referenceYear

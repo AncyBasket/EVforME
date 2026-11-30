@@ -751,8 +751,10 @@ enum L10n {
     static var italianRegionHint: String { string("italian_region_hint") }
     static var italianRegionBolloNoteMolise: String { string("italian_region_bollo_note_molise") }
     static var italianRegionBolloNoteBolzano: String { string("italian_region_bollo_note_bolzano") }
+    static var italianRegionBolloNoteTrento: String { string("italian_region_bollo_note_trento") }
     static var italianRegionBolloNoteSicilia: String { string("italian_region_bollo_note_sicilia") }
     static var italianRegionBolloNoteValleDAosta: String { string("italian_region_bollo_note_valledaosta") }
+    static var italianRegionBolloNoteNationalEstimate: String { string("italian_region_bollo_note_national_estimate") }
     static var italianRegionBolloNoteNationalThermal: String { string("italian_region_bollo_note_national_thermal") }
     static var partialTotalBolloUnknown: String { string("partial_total_bollo_unknown") }
     static var italyKitBolloBothUnknown: String { string("italy_kit_bollo_both_unknown") }
