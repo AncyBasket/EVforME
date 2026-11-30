@@ -1,6 +1,6 @@
 # Privacy Policy — EVforME?
 
-**Last updated:** 20 October 2026  
+**Last updated:** 30 November 2026  
 **App:** EVforME? (iOS)
 
 The canonical public privacy policy lives at:
@@ -15,6 +15,6 @@ That page (same date) is what App Store Connect and in-app “Open privacy polic
 - Simulation inputs, history, and widget snapshots stay **on device** by default.
 - **Location When In Use** only if you open Nearby chargers (Apple MapKit); not used for the country/cost market picker.
 - Public energy price refresh (MIMIT fuel + Eurostat electricity) is used as **Italian official defaults only when the in-app market is Italy**. Outside Italy you enter your own prices; those Italian sources are not applied as silent defaults.
-- Optional analytics / lead webhook URLs are empty in Release builds unless the developer configures them — nothing is sent when empty.
+- No analytics or contact submission: in the published build those endpoints are empty (nothing is sent).
 
 For full Italian/English text, rights, and contact details, use the public page above.

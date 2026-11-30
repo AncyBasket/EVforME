@@ -214,7 +214,9 @@
 "deep_dive_section_title" = "Deep dive";
 "deep_dive_section_closed" = "Numbers, environment, battery and incentives";
 "subsection_where_numbers_title" = "Where the numbers come from";
-"subsection_where_numbers_body" = "Consumptions from the selected vehicle catalog (WLTP where available). Maintenance depends on country, with Consumer Reports mileage curves. Tax: Italian road-tax estimate where it applies. Scenarios only change energy and maintenance.";
+"subsection_where_numbers_body" = "Consumptions from the selected vehicle catalog (WLTP where available; NEDC for some older cars). On-road use is usually higher — see the ICCT note below. Maintenance depends on country, with Consumer Reports mileage curves. Tax: Italian road-tax estimate where it applies. Scenarios only change energy and maintenance.";
+"consumption_real_world_note" = "Type-approval figures (WLTP; NEDC for older cars) are lab values. On the road, average use is higher: for WLTP ICE and hybrids about +19% in 2023 (ICCT, OBFCM data, June 2026); for plug-ins about five times the official value. If you know your real consumption, enter it.";
+"consumption_real_world_link_title" = "ICCT source (June 2026)";
 "subsection_environment_title" = "Environmental impact";
 "subsection_environment_body" = "A combustion car emits CO₂ at the tailpipe; an EV shifts emissions to the grid electricity mix (well-to-wheel). The benefit depends on how much you drive and the carbon intensity of power — compare official ISPRA / EEA grid figures, not fixed marketing numbers.";
 "subsection_battery_title" = "Battery and lifespan";
@@ -469,7 +471,7 @@
 "charging_type_public_ultra_fast" = "Ultra-fast charging";
 "charging_type_public_ultra_fast_description" = "Ultra-fast charging (150+ kW)";
 "charging_type_tesla_supercharger" = "Tesla Supercharger";
-"charging_type_tesla_supercharger_description" = "Tesla network (starter estimate = Adiconsum HPC band; check the Tesla app price)";
+"charging_type_tesla_supercharger_description" = "Tesla network (app estimate = Adiconsum HPC average; Tesla has its own tariffs — check the Tesla app)";
 
 /* App Intents */
 "intent_simulate_title" = "Simulate EV suitability";
@@ -484,8 +486,8 @@
 
 /* Privacy */
 "privacy_policy_title" = "Privacy";
-"privacy_policy_updated" = "Updated: 20 October 2026";
-"privacy_policy_body" = "EVforME? estimates on-device whether an electric or plug-in hybrid car may fit you.\n\nController: Andrea Ancellotti — andrea.ancellotti@gmail.com.\n\nKept on your phone: km, prices, chosen vehicles, country selection, scenario history, widget/Live Activity snapshots.\n\nSticker photos: used on-device only to read consumption figures; not uploaded for that feature.\n\nLocation (optional): While Using the App, only when you open Nearby chargers, to center an Apple MapKit search. Country for cost estimates comes from your device region or the country picker — not from GPS. Coordinates are not stored or sent to an EVforME backend. No background tracking.\n\nNetwork (optional): bundled vehicle catalog (EEA/manufacturer sources), public energy prices (MIMIT + Eurostat; official defaults only when market is Italy; outside Italy enter your own prices), Apple Maps search results, analytics or lead webhook only if configured. In a typical build, analytics/leads stay local when those URLs are empty.\n\nWe do not sell data and do not use advertising trackers.\n\nAdvisor form: name/email/city only if you submit them with consent.\n\nYou can revoke photo/location access in iOS Settings, skip the lead form, or delete the app to remove local data. Full policy: open the button below.";
+"privacy_policy_updated" = "Updated: 30 November 2026";
+"privacy_policy_body" = "EVforME? estimates on-device whether an electric or plug-in hybrid car may fit you.\n\nController: Andrea Ancellotti — andrea.ancellotti@gmail.com.\n\nKept on your phone: km, prices, chosen vehicles, country selection, scenario history, widget/Live Activity snapshots.\n\nSticker photos: used on-device only to read consumption figures; not uploaded for that feature.\n\nLocation (optional): While Using the App, only when you open Nearby chargers, to center an Apple MapKit search. Country for cost estimates comes from your device region or the country picker — not from GPS. Coordinates are not stored or sent to an EVforME backend. No background tracking.\n\nNetwork (optional): bundled vehicle catalog (EEA/manufacturer sources), public energy prices (MIMIT + Eurostat; official defaults only when market is Italy; outside Italy enter your own prices), Apple Maps search results, No analytics or contact submission: in the published build those endpoints are empty.\n\nWe do not sell data and do not use advertising trackers.\n\nYou can revoke photo/location access in iOS Settings, or delete the app to remove local data. Full policy: open the button below.";
 "privacy_policy_open_web" = "Open policy on the web";
 
 /* Polish extras */
@@ -671,12 +673,14 @@
 "phev_weighted_energy_note" = "WLTP weighted electric consumption: electricity cost may be understated.";
 "italian_region_label" = "Region (road tax)";
 "italian_region_unspecified" = "Not set (national estimate €2.58/kW)";
-"italian_region_other_unknown" = "Other region (EV road tax not estimated)";
+"italian_region_other_unknown" = "Other region (national estimate)";
 "italian_region_hint" = "ACI/regional 2026 tariffs. Lombardy/Piedmont: permanent EV exemption. Thermal: regional tariff only when cited in-app; otherwise national estimate.";
 "italian_region_bollo_note_molise" = "Regione Molise — Road tax (tariff in force since 2016 + regional FAQ): EV €2.76/kW × 1/4 after 5 years; thermal Euro 4–6 €2.76 ≤100 kW + €4.14 above; bifuel LPG/CNG–petrol €2.76 flat (also >100 kW); exclusive CNG −75% (FAQ); exclusive LPG full rate. Needs P.2 (or catalog kW): without it, national list-price road tax is still used.";
 "italian_region_bollo_note_bolzano" = "EV: €1.96/kW Euro 6 (€1.99 Euro 0–5 not modelled).";
+"italian_region_bollo_note_trento" = "EV: €1.96/kW Euro 6 (ACI Trento 2026 tariff); Euro 4–5 not modelled without Euro class.";
 "italian_region_bollo_note_sicilia" = "EV: ACI Sicily “a prescindere”: 1/4 of €2.58/kW (petrol scale).";
 "italian_region_bollo_note_valledaosta" = "EV: 8-year exemption if first registration ≥2019 (ACI Valle d’Aosta 2026).";
+"italian_region_bollo_note_national_estimate" = "EV road tax: national estimate €2.58/kW × 1/4 after 5 years (regional Euro 4–6 rate not cited in-app).";
 "italian_region_bollo_note_national_thermal" = "Thermal road tax: national estimate €2.58/€3.87 per kW (Euro 4–6) — no cited 2026 regional tariff in-app for this region.";
 "partial_total_bollo_unknown" = "Partial total (road tax not estimated)";
 "italy_kit_bollo_both_unknown" = "Road tax: current and electrified not estimated (missing booklet P.2)";
@@ -688,7 +692,8 @@
 "kasko_theft_amount_placeholder" = "Required when enabled";
 "kasko_amount_required" = "Enter the comprehensive/theft amount — we do not estimate a % of car value.";
 "public_charging_type_label" = "Public charging";
-"public_charging_source_note" = "Public charging: Adiconsum September 2026";
+"public_charging_source_note" = "Public charging: average of all tariffs surveyed by Adiconsum/TariffEV, %@. Yours may differ — enter it.";
+"public_charging_source_link_title" = "Adiconsum source (tables)";
 "electricity_eurostat_period" = "Eurostat electricity: period %@ (band 2,500–4,999 kWh)";
 "calculation_current_cheaper" = "With these numbers your current car has lower running costs.";
 "impact_current_cheaper" = "• With these numbers your current car costs less.";

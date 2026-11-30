@@ -653,6 +653,12 @@ struct VerdictView: View {
             assumptionRow(text: L10n.assumptionNoDataSent)
             assumptionRow(text: VerdictAssumptions.consumptionSourceLine(from: snap))
             assumptionRow(text: VerdictAssumptions.consumptionTargetLine(from: snap))
+            assumptionRow(text: L10n.consumptionRealWorldNote)
+            Link(
+                L10n.consumptionRealWorldLinkTitle,
+                destination: OfficialLinks.icctRealWorldCO2June2026
+            )
+            .font(Typography.readingCaption)
             assumptionRow(text: VerdictAssumptions.fuelPriceLine(from: snap))
             assumptionRow(text: VerdictAssumptions.electricityLine(from: snap))
             assumptionRow(text: L10n.assumptionMaintenance(for: userInput.market))

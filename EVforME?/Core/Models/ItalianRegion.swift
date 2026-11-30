@@ -24,7 +24,14 @@ enum ItalianRegion: String, CaseIterable, Identifiable, Codable {
     case sicilia
     case umbria
     case valleDAosta
-    /// Altre regioni senza tariffa EV ufficiale in-app → non stimato.
+    case veneto
+    case liguria
+    case friuliVeneziaGiulia
+    case marche
+    case calabria
+    case sardegna
+    case trento
+    /// Altre regioni: stima nazionale EV (rawValue stabile per PersistedScenarioInput).
     case otherUnknown
 
     var id: String { rawValue }
@@ -46,6 +53,13 @@ enum ItalianRegion: String, CaseIterable, Identifiable, Codable {
         case .sicilia: return "Sicilia"
         case .umbria: return "Umbria"
         case .valleDAosta: return "Valle d'Aosta"
+        case .veneto: return "Veneto"
+        case .liguria: return "Liguria"
+        case .friuliVeneziaGiulia: return "Friuli-Venezia Giulia"
+        case .marche: return "Marche"
+        case .calabria: return "Calabria"
+        case .sardegna: return "Sardegna"
+        case .trento: return "Trento"
         case .otherUnknown: return L10n.italianRegionOtherUnknown
         }
     }
@@ -74,7 +88,7 @@ enum ItalianRegion: String, CaseIterable, Identifiable, Codable {
 
     /// €/kW dopo esenzione. `nil` = non stimato. Lombardia/Piemonte: 0 permanente.
     ///
-    /// Bolzano 1,96 €/kW: tariffa Euro 6 (Euro 0–5: 1,99 €/kW — non modellato senza classe Euro).
+    /// Bolzano / Trento 1,96 €/kW: tariffa Euro 6 (Euro 0–5: 1,99 / 2,58 — non modellato senza classe Euro).
     /// Molise 2,76 €/kW: Regione Molise — Tasse automobilistiche (tariffario in vigore dal 2016) + FAQ regionale.
     /// EV esenti 5 anni, poi 1/4 della tariffa Euro 4/5/6 ≤100 kW (2,76), lineare anche oltre 100 kW.
     /// Sicilia: clausola ACI «a prescindere» sull’importo benzina a 2,58 €/kW; in-app 2,58 × 1/4 post-esenzione.
@@ -86,7 +100,9 @@ enum ItalianRegion: String, CaseIterable, Identifiable, Codable {
             return national
         case .lombardia, .piemonte:
             return 0
-        case .lazio, .emiliaRomagna:
+        case .lazio, .emiliaRomagna, .veneto, .liguria:
+            // Veneto: Regione Veneto «Quanto pagare» Euro 4 = 2,84 €/kW; FAQ portale EV 5 anni poi 1/4.
+            // Liguria: ACI Liguria EV 5 anni poi 1/4; L’Automobile ACI 2026 raggruppa Liguria con Lazio a 2,84.
             return 2.84
         case .toscana:
             return 2.71
@@ -95,10 +111,13 @@ enum ItalianRegion: String, CaseIterable, Identifiable, Codable {
         case .molise:
             // Regione Molise Tasse automobilistiche (dal 2016): Euro 4/5/6 ≤100 kW = 2,76 €/kW.
             return 2.76
-        case .bolzano:
-            // Euro 6: 1,96 €/kW (Euro 0–5: 1,99 — non usato senza classe Euro).
+        case .bolzano, .trento:
+            // Euro 6: 1,96 €/kW (Tariffario ACI Bolzano / Trento 2026). Euro 0–5 non modellati senza classe.
             return 1.96
-        case .basilicata, .puglia, .umbria:
+        case .basilicata, .puglia, .umbria, .friuliVeneziaGiulia, .sardegna, .marche, .calabria:
+            // FVG / Sardegna: ACI.gov.it — 5 anni poi 1/4; tariffa benzina Euro 4–6 = nazionale 2,58.
+            // Marche: FAQ Regione 5 anni + riduzione 75%; €/kW Euro 4–6 non citato chiaramente → nazionale.
+            // Calabria: regola nazionale (DPR 39/1953 / L. 449/1997); tariffario regionale 2026 non verificato oggi → nazionale.
             return national
         case .sicilia:
             // Clausola «a prescindere»: 1/4 dell’importo calcolato a tariffa nazionale (scala benzina).
@@ -107,7 +126,8 @@ enum ItalianRegion: String, CaseIterable, Identifiable, Codable {
             // Dopo gli 8 anni di esenzione (EV ≥2019): stima nazionale.
             return national
         case .otherUnknown:
-            return nil
+            // Stima nazionale: nessuna regione resta “non stimata” solo perché manca dal menu.
+            return national
         }
     }
 
@@ -153,7 +173,7 @@ enum ItalianRegion: String, CaseIterable, Identifiable, Codable {
         powerKw: Double,
         fuelKind: FuelKind,
         vehicleYear: Int,
-        referenceYear: Int = Calendar.current.component(.year, from: Date()),
+        referenceYear: Int = Defaults.referenceCalendarYear,
         gasIsExclusive: Bool = false
     ) -> Double? {
         guard powerKw > 0 else { return nil }
@@ -192,10 +212,14 @@ enum ItalianRegion: String, CaseIterable, Identifiable, Codable {
             return L10n.italianRegionBolloNoteMolise
         case .bolzano:
             return L10n.italianRegionBolloNoteBolzano
+        case .trento:
+            return L10n.italianRegionBolloNoteTrento
         case .sicilia:
             return L10n.italianRegionBolloNoteSicilia
         case .valleDAosta:
             return L10n.italianRegionBolloNoteValleDAosta
+        case .otherUnknown, .marche, .calabria:
+            return L10n.italianRegionBolloNoteNationalEstimate
         default:
             return nil
         }
@@ -205,7 +229,7 @@ enum ItalianRegion: String, CaseIterable, Identifiable, Codable {
     var bolloPickerNote: String? {
         var parts: [String] = []
         if let ev = evBolloRateNote { parts.append(ev) }
-        if !hasCitedThermalBolloTariff, self != .otherUnknown {
+        if !hasCitedThermalBolloTariff {
             parts.append(L10n.italianRegionBolloNoteNationalThermal)
         }
         return parts.isEmpty ? nil : parts.joined(separator: "\n")

@@ -97,7 +97,7 @@ enum OwnershipCostEstimates {
         purchaseOrListPrice: Double,
         vehicleYear: Int,
         electrified: Bool,
-        referenceYear: Int = Calendar.current.component(.year, from: Date())
+        referenceYear: Int = Defaults.referenceCalendarYear
     ) -> Double {
         let age = max(0, referenceYear - vehicleYear)
         if age <= 0 {
@@ -166,7 +166,7 @@ enum OwnershipCostEstimates {
         catalogTaxesPerYear: Double,
         powertrain: Powertrain,
         vehicleYear: Int,
-        referenceYear: Int = Calendar.current.component(.year, from: Date()),
+        referenceYear: Int = Defaults.referenceCalendarYear,
         bookletPowerKwP2: Double? = nil,
         italianRegion: ItalianRegion = .unspecified,
         fuelKind: FuelKind = .petrol,
@@ -188,7 +188,7 @@ enum OwnershipCostEstimates {
         catalogTaxesPerYear: Double,
         powertrain: Powertrain,
         vehicleYear: Int,
-        referenceYear: Int = Calendar.current.component(.year, from: Date()),
+        referenceYear: Int = Defaults.referenceCalendarYear,
         bookletPowerKwP2: Double? = nil,
         italianRegion: ItalianRegion = .unspecified,
         fuelKind: FuelKind = .petrol,

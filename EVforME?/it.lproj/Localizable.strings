@@ -233,7 +233,9 @@
 "deep_dive_section_title" = "Approfondimenti";
 "deep_dive_section_closed" = "Numeri, ambiente, batteria e incentivi";
 "subsection_where_numbers_title" = "Da dove vengono i numeri";
-"subsection_where_numbers_body" = "Consumi da catalogo del veicolo scelto (WLTP dove disponibile). Manutenzione: dipende dal paese (IT Quattroruote/SicurAUTO; DE Tec Alliance; UK Clear Vehicle Data; US DOE/ANL), con curva chilometri Consumer Reports. Tasse: stima bollo IT dove applica. Gli scenari modificano solo energia e manutenzione.";
+"subsection_where_numbers_body" = "Consumi da catalogo del veicolo scelto (WLTP dove disponibile; NEDC per alcune auto più vecchie). Su strada di solito si consuma di più: vedi la nota ICCT sotto. Manutenzione: dipende dal paese (IT Quattroruote/SicurAUTO; DE Tec Alliance; UK Clear Vehicle Data; US DOE/ANL), con curva chilometri Consumer Reports. Tasse: stima bollo IT dove applica. Gli scenari modificano solo energia e manutenzione.";
+"consumption_real_world_note" = "I consumi omologati (WLTP; NEDC per le auto più vecchie) sono misurati in laboratorio. Su strada si consuma in media di più: per le auto termiche e ibride WLTP circa +19% nel 2023 (ICCT, dati OBFCM, giugno 2026); per le plug-in circa cinque volte il valore ufficiale. Se conosci i tuoi consumi reali, inseriscili.";
+"consumption_real_world_link_title" = "Fonte ICCT (giugno 2026)";
 "subsection_environment_title" = "Impatto ambientale";
 "subsection_environment_body" = "Un’auto a combustione emette CO₂ allo scarico; un’EV sposta le emissioni sul mix elettrico della rete (well-to-wheel). Il beneficio dipende dai km percorsi e dall’intensità di carbonio dell’elettricità — confronta i dati ufficiali ISPRA / EEA sul mix nazionale, non cifre fisse di marketing.";
 "subsection_battery_title" = "Batteria e vita utile";
@@ -479,7 +481,7 @@
 "charging_type_public_ultra_fast" = "Ricarica ultra-rapida";
 "charging_type_public_ultra_fast_description" = "Ultra fast charging (150+ kW)";
 "charging_type_tesla_supercharger" = "Tesla Supercharger";
-"charging_type_tesla_supercharger_description" = "Rete Tesla (stima iniziale = fascia HPC Adiconsum; verifica il prezzo in-app Tesla)";
+"charging_type_tesla_supercharger_description" = "Rete Tesla (stima dell’app = media HPC Adiconsum; Tesla ha tariffe proprie, verifica nell’app Tesla)";
 
 /* App Intents */
 "intent_simulate_title" = "Simula idoneità EV";
@@ -494,8 +496,8 @@
 
 /* Privacy */
 "privacy_policy_title" = "Privacy";
-"privacy_policy_updated" = "Aggiornata: 20 ottobre 2026";
-"privacy_policy_body" = "EVforME? calcola sul dispositivo se un’auto elettrica o plug-in può avere senso per te.\n\nTitolare: Andrea Ancellotti — andrea.ancellotti@gmail.com.\n\nCosa resta sul telefono: km, prezzi, veicoli scelti, paese selezionato, storico scenari, snapshot widget/Live Activity.\n\nFoto sticker: usate solo on-device per leggere consumi; non vengono caricate per quella funzione.\n\nPosizione (opzionale): Durante l’uso dell’app, solo quando apri Colonnine vicine, per centrare la ricerca Apple MapKit. Il paese per le stime di costo viene dalla regione del dispositivo o dal selettore paese — non dal GPS. Le coordinate non vengono salvate né inviate a un backend EVforME. Niente tracking in background.\n\nRete (opzionale): catalogo veicoli incluso nell’app (fonti EEA/costruttori), prezzi MIMIT + Eurostat (default ufficiali solo con paese Italia; fuori Italia inserisci i tuoi prezzi), risultati ricerca Apple Mappe, analytics o webhook lead solo se configurati. Nella build tipica analytics/lead restano locali se gli URL sono vuoti.\n\nNon vendiamo dati e non usiamo tracker pubblicitari.\n\nModulo consulente: nome/email/città solo se li invii con consenso.\n\nPuoi revocare foto/posizione in Impostazioni iOS, evitare il form lead, o cancellare l’app per rimuovere i dati locali. Policy completa: pulsante sotto.";
+"privacy_policy_updated" = "Aggiornata: 30 novembre 2026";
+"privacy_policy_body" = "EVforME? calcola sul dispositivo se un’auto elettrica o plug-in può avere senso per te.\n\nTitolare: Andrea Ancellotti — andrea.ancellotti@gmail.com.\n\nCosa resta sul telefono: km, prezzi, veicoli scelti, paese selezionato, storico scenari, snapshot widget/Live Activity.\n\nFoto sticker: usate solo on-device per leggere consumi; non vengono caricate per quella funzione.\n\nPosizione (opzionale): Durante l’uso dell’app, solo quando apri Colonnine vicine, per centrare la ricerca Apple MapKit. Il paese per le stime di costo viene dalla regione del dispositivo o dal selettore paese — non dal GPS. Le coordinate non vengono salvate né inviate a un backend EVforME. Niente tracking in background.\n\nRete (opzionale): catalogo veicoli incluso nell’app (fonti EEA/costruttori), prezzi MIMIT + Eurostat (default ufficiali solo con paese Italia; fuori Italia inserisci i tuoi prezzi), risultati ricerca Apple Mappe, Nessun invio di analytics o contatti: nella versione pubblicata gli indirizzi sono vuoti.\n\nNon vendiamo dati e non usiamo tracker pubblicitari.\n\nPuoi revocare foto/posizione in Impostazioni iOS, o cancellare l’app per rimuovere i dati locali. Policy completa: pulsante sotto.";
 "privacy_policy_open_web" = "Apri policy sul web";
 
 /* Reference quality */
@@ -669,12 +671,14 @@
 "phev_weighted_energy_note" = "Consumo elettrico WLTP ponderato: il costo dell'elettricità può risultare sottostimato.";
 "italian_region_label" = "Regione (bollo)";
 "italian_region_unspecified" = "Non specificata (stima nazionale 2,58 €/kW)";
-"italian_region_other_unknown" = "Altra regione (bollo EV non stimato)";
+"italian_region_other_unknown" = "Altra regione (stima nazionale)";
 "italian_region_hint" = "Tariffe ACI/regionali 2026. Lombardia/Piemonte: esenzione EV permanente. Termico: tariffario regionale solo se citato in-app; altrimenti stima nazionale.";
 "italian_region_bollo_note_molise" = "Regione Molise — Tasse automobilistiche (tariffario dal 2016 + FAQ regionale): EV 2,76 €/kW × 1/4 dopo 5 anni; termico Euro 4–6 2,76 ≤100 kW + 4,14 oltre; bifuel GPL/metano–benzina 2,76 fisso (anche >100 kW); metano esclusivo −75% (FAQ); GPL esclusivo tariffa piena. Serve P.2 (o kW catalogo): senza, resta la stima nazionale sul bollo di listino.";
 "italian_region_bollo_note_bolzano" = "EV: 1,96 €/kW Euro 6 (1,99 Euro 0–5 non modellato).";
+"italian_region_bollo_note_trento" = "EV: 1,96 €/kW Euro 6 (Tariffario ACI Trento 2026); Euro 4–5 non modellati senza classe Euro.";
 "italian_region_bollo_note_sicilia" = "EV: ACI Sicilia «a prescindere»: 1/4 di 2,58 €/kW (scala benzina).";
 "italian_region_bollo_note_valledaosta" = "EV: esenzione 8 anni se immatricolazione ≥2019 (ACI VdA 2026).";
+"italian_region_bollo_note_national_estimate" = "Bollo EV: stima nazionale 2,58 €/kW × 1/4 dopo 5 anni (tariffa regionale Euro 4–6 non citata in-app).";
 "italian_region_bollo_note_national_thermal" = "Bollo termico: stima nazionale 2,58/3,87 €/kW (Euro 4–6) — nessun tariffario regionale 2026 citato in-app per questa regione.";
 "partial_total_bollo_unknown" = "Totale parziale (bollo non stimato)";
 "italy_kit_bollo_both_unknown" = "Bollo: attuale e elettrificata non stimati (manca P.2 a libretto)";
@@ -686,7 +690,8 @@
 "kasko_theft_amount_placeholder" = "Importo obbligatorio se attiva";
 "kasko_amount_required" = "Indica l'importo kasko/furto: non stimiamo percentuali sul valore.";
 "public_charging_type_label" = "Ricarica pubblica";
-"public_charging_source_note" = "Ricarica pubblica: Adiconsum settembre 2026";
+"public_charging_source_note" = "Ricarica pubblica: prezzo medio di tutte le tariffe rilevate da Adiconsum/TariffEV, %@. Il tuo può essere diverso: inseriscilo.";
+"public_charging_source_link_title" = "Fonte Adiconsum (tabelle)";
 "electricity_eurostat_period" = "Elettricità Eurostat: periodo %@ (fascia 2.500–4.999 kWh)";
 "calculation_current_cheaper" = "Con questi dati la tua auto attuale costa meno di gestione.";
 "impact_current_cheaper" = "• Con questi dati la tua auto attuale costa meno.";

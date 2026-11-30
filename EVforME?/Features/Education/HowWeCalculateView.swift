@@ -39,6 +39,17 @@ struct HowWeCalculateView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("how_we_calculate_roughly_even")
 
+                    Text(L10n.consumptionRealWorldNote)
+                        .font(Typography.readingCaption)
+                        .foregroundStyle(Color.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("how_we_calculate_real_world_note")
+                    Link(
+                        L10n.consumptionRealWorldLinkTitle,
+                        destination: OfficialLinks.icctRealWorldCO2June2026
+                    )
+                    .font(Typography.readingCaption)
+
                     if let source = model.source {
                         vehicleSection(source)
                     }

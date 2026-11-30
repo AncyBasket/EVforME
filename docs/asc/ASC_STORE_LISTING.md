@@ -39,14 +39,14 @@ Canonical pack for Connect. Root `ASC_STORE_LISTING.md` points here.
 `Verdetto personalizzato, ultimo confronto, bollo/incentivi orientativi e colonnine vicine — gratis, sul dispositivo.`
 
 ### Keywords (≤100, comma-separated, **no space after commas**)
-`elettrica,EV,PHEV,costi,bollo,incentivi,colonnine,ricarica,TCO,Italia`  
-*(69 characters)*
+`elettrica,EV,PHEV,costi,bollo,incentivi,colonnine,ricarica,confronto,Italia`  
+*(75 characters)*
 
 ### Description
 ```
 EVforME? ti aiuta a capire se passare da un’auto a combustione a un’elettrica o ibrida plug-in ha senso per i tuoi km e per come ricarichi.
 
-Inserisci chilometri, prezzi e le due auto: ottieni un verdetto chiaro (sì / dipende / non ancora), risparmio stimato, ricariche settimanali e tempo di pareggio — calcolo sul dispositivo, senza account.
+Inserisci chilometri, prezzi e le due auto: ottieni un verdetto onesto: in «Già mie» quanto costa meno o di più da gestire; in «Sto comprando» se la differenza di prezzo si ripaga nel periodo (con fascia «praticamente pari» se il margine è minimo), più risparmio stimato e ricariche settimanali — calcolo sul dispositivo, senza account.
 
 Cosa trovi nell’app
 • Banco di prova con catalogo veicoli e scenari ottimistico / realistico / pessimistico
@@ -83,14 +83,14 @@ Sempre gratis, calcolo on-device. Le stime non sono consulenza fiscale o legale.
 `Personal verdict, last comparison, indicative IT costs, and nearby chargers — free, on-device.`
 
 ### Keywords
-`electric,EV,PHEV,cost,roadtax,incentives,chargers,TCO,Italy,compare`  
-*(67 characters)*
+`electric,EV,PHEV,cost,roadtax,incentives,chargers,savings,Italy,compare`  
+*(71 characters)*
 
 ### Description (full)
 ```
 EVforME? helps you decide whether switching from a combustion car to an EV or plug-in hybrid fits your yearly kilometres and charging setup.
 
-Enter km, prices and two vehicles for a clear verdict (yes / maybe / not yet), estimated savings, weekly charges and break-even — computed on your iPhone, no account required.
+Enter km, prices and two vehicles for an honest verdict: in “Already mine” how much cheaper or dearer it is to run; in “I’m buying” whether the price gap pays back over your horizon (with “roughly even” when the margin is tiny), plus estimated savings and weekly charges — computed on your iPhone, no account required.
 
 What’s inside
 • Workshop bench with vehicle catalog and optimistic / realistic / pessimistic scenarios

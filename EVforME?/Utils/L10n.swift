@@ -398,6 +398,8 @@ enum L10n {
     static var deepDiveSectionClosed: String { string("deep_dive_section_closed") }
     static var subsectionWhereNumbersTitle: String { string("subsection_where_numbers_title") }
     static var subsectionWhereNumbersBody: String { string("subsection_where_numbers_body") }
+    static var consumptionRealWorldNote: String { string("consumption_real_world_note") }
+    static var consumptionRealWorldLinkTitle: String { string("consumption_real_world_link_title") }
     static var subsectionEnvironmentTitle: String { string("subsection_environment_title") }
     static var subsectionEnvironmentBody: String { string("subsection_environment_body") }
     static var subsectionBatteryTitle: String { string("subsection_battery_title") }
@@ -774,8 +776,10 @@ enum L10n {
     static var italianRegionHint: String { string("italian_region_hint") }
     static var italianRegionBolloNoteMolise: String { string("italian_region_bollo_note_molise") }
     static var italianRegionBolloNoteBolzano: String { string("italian_region_bollo_note_bolzano") }
+    static var italianRegionBolloNoteTrento: String { string("italian_region_bollo_note_trento") }
     static var italianRegionBolloNoteSicilia: String { string("italian_region_bollo_note_sicilia") }
     static var italianRegionBolloNoteValleDAosta: String { string("italian_region_bollo_note_valledaosta") }
+    static var italianRegionBolloNoteNationalEstimate: String { string("italian_region_bollo_note_national_estimate") }
     static var italianRegionBolloNoteNationalThermal: String { string("italian_region_bollo_note_national_thermal") }
     static var partialTotalBolloUnknown: String { string("partial_total_bollo_unknown") }
     static var italyKitBolloBothUnknown: String { string("italy_kit_bollo_both_unknown") }
@@ -784,7 +788,10 @@ enum L10n {
     }
     static var kaskoAmountRequired: String { string("kasko_amount_required") }
     static var publicChargingTypeLabel: String { string("public_charging_type_label") }
-    static var publicChargingSourceNote: String { string("public_charging_source_note") }
+    static var publicChargingSourceNote: String {
+        format("public_charging_source_note", PublicChargingPriceDefaults.localizedSourceMonthYear())
+    }
+    static var publicChargingSourceLinkTitle: String { string("public_charging_source_link_title") }
     static func electricityEurostatPeriod(_ period: String) -> String {
         format("electricity_eurostat_period", period)
     }

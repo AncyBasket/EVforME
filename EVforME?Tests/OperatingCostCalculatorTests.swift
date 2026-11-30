@@ -612,7 +612,10 @@ final class OperatingCostCalculatorTests: XCTestCase {
             fuelKind: target.resolvedFuelKind,
             catalogPowerKw: nil
         )
-        XCTAssertEqual(firstYear.amount, 0, accuracy: 0.01, "Still in EV exemption in 2026")
+        let age = max(0, Defaults.referenceCalendarYear - target.year)
+        let exempt = ItalianRegion.lazio.evExemptionYears(forVehicleYear: target.year)
+        XCTAssertLessThan(age, exempt, "Pinned ref year must still be inside Lazio EV exemption")
+        XCTAssertEqual(firstYear.amount, 0, accuracy: 0.01, "Still in EV exemption at ref age \(age)")
         XCTAssertGreaterThan(horizon.amount / Double(years), 0)
 
         let yearCost = try XCTUnwrap(OperatingCostCalculator.operatingCostPerYear(

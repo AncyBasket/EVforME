@@ -181,4 +181,36 @@ final class MarketHonestyPrivacyTests: XCTestCase {
         XCTAssertTrue(Defaults.leadWebhookURL.isEmpty)
         #endif
     }
+
+    func testPrivacyCopy_NoAdvisorFormMention() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+
+        let bodyPattern = #""privacy_policy_body"\s*=\s*"((?:\\.|[^"\\])*)"\s*;"#
+        let bodyRegex = try NSRegularExpression(pattern: bodyPattern)
+        for lang in ["it", "en"] {
+            let stringsURL = root.appendingPathComponent("EVforME?/\(lang).lproj/Localizable.strings")
+            XCTAssertTrue(FileManager.default.fileExists(atPath: stringsURL.path), stringsURL.path)
+            let text = try String(contentsOf: stringsURL, encoding: .utf8)
+            let ns = text as NSString
+            guard let match = bodyRegex.firstMatch(in: text, range: NSRange(location: 0, length: ns.length)),
+                  match.numberOfRanges > 1,
+                  let bodyRange = Range(match.range(at: 1), in: text) else {
+                XCTFail("privacy_policy_body missing in \(lang).lproj")
+                continue
+            }
+            let body = text[bodyRange].lowercased()
+            XCTAssertFalse(body.contains("consulent"), "\(lang) privacy_policy_body must not mention consulente")
+            XCTAssertFalse(body.contains("advisor"), "\(lang) privacy_policy_body must not mention advisor")
+            XCTAssertFalse(body.contains("lead"), "\(lang) privacy_policy_body must not mention lead")
+        }
+
+        let privacyHTML = root.appendingPathComponent("docs/privacy/index.html")
+        XCTAssertTrue(FileManager.default.fileExists(atPath: privacyHTML.path), privacyHTML.path)
+        let html = try String(contentsOf: privacyHTML, encoding: .utf8).lowercased()
+        XCTAssertFalse(html.contains("consulent"), "docs/privacy must not mention consulente")
+        XCTAssertFalse(html.contains("advisor"), "docs/privacy must not mention advisor")
+        XCTAssertFalse(html.contains("lead"), "docs/privacy must not mention lead")
+    }
 }
