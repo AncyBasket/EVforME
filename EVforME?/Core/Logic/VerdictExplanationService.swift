@@ -52,8 +52,10 @@ enum VerdictExplanationService {
             """
         )
 
+        let mode = input.comparisonIntent == .consideringPurchase ? "Sto comprando" : "Già mie"
         let prompt = """
-        Verdetto: \(result.verdict.rawValue) (\(result.verdict.title))
+        Modalità: \(mode)
+        Verdetto: \(result.verdict.rawValue) (\(result.headline.title))
         Ha ricarica a casa: \(input.hasHomeCharging ? "sì" : "no")
         Area: \(input.areaType.rawValue)
         Scenario: \(input.scenario.title)
@@ -88,6 +90,8 @@ enum VerdictExplanationService {
             )
         case .maybe:
             return L10n.verdictAIFallbackMaybe(input.dailyKm, savings.lowerBound, savings.upperBound)
+        case .roughlyEven:
+            return L10n.verdictAIFallbackRoughlyEven(input.dailyKm)
         case .notYet:
             return L10n.verdictAIFallbackNotYet(input.dailyKm, result.weeklyCharges)
         }

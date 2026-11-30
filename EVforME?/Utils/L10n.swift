@@ -201,18 +201,43 @@ enum L10n {
     static var reportIncluded1: String { string("report_included_1") }
     static var reportIncluded2: String { string("report_included_2") }
     static var reportIncluded3: String { string("report_included_3") }
-    static var verdictYes: String { string("verdict_yes") }
-    static var verdictMaybe: String { string("verdict_maybe") }
-    static var verdictNotYet: String { string("verdict_not_yet") }
-    static var verdictYesTitle: String { string("verdict_yes_title") }
-    static var verdictMaybeTitle: String { string("verdict_maybe_title") }
-    static var verdictNotYetTitle: String { string("verdict_not_yet_title") }
-    static var verdictYesDescription: String { string("verdict_yes_description") }
-    static var verdictMaybeDescription: String { string("verdict_maybe_description") }
-    static var verdictNotYetDescription: String { string("verdict_not_yet_description") }
-    static var verdictSubtitleYes: String { string("verdict_subtitle_yes") }
-    static var verdictSubtitleMaybe: String { string("verdict_subtitle_maybe") }
-    static var verdictSubtitleNotYet: String { string("verdict_subtitle_not_yet") }
+    // Honest verdict headlines (owned / purchase)
+    static var verdictOwnedYesTitle: String { string("verdict_owned_yes_title") }
+    static var verdictOwnedMaybeTitle: String { string("verdict_owned_maybe_title") }
+    static var verdictOwnedRoughlyEvenTitle: String { string("verdict_owned_roughly_even_title") }
+    static var verdictOwnedNotYetTitle: String { string("verdict_owned_not_yet_title") }
+    static var verdictOwnedYesDescription: String { string("verdict_owned_yes_description") }
+    static var verdictOwnedMaybeDescription: String { string("verdict_owned_maybe_description") }
+    static var verdictOwnedRoughlyEvenDescription: String { string("verdict_owned_roughly_even_description") }
+    static var verdictOwnedNotYetDescription: String { string("verdict_owned_not_yet_description") }
+    static var verdictUnderHeadlineOwned: String { string("verdict_under_headline_owned") }
+    static var verdictPurchaseYesTitle: String { string("verdict_purchase_yes_title") }
+    static var verdictPurchaseMaybeTitle: String { string("verdict_purchase_maybe_title") }
+    static var verdictPurchaseRoughlyEvenTitle: String { string("verdict_purchase_roughly_even_title") }
+    static func verdictPurchaseNotYetTitle(_ years: Int) -> String { format("verdict_purchase_not_yet_title", years) }
+    static func verdictPurchaseYesDescription(_ years: Int, _ opex: Int, _ premium: Int, _ payback: String) -> String {
+        format("verdict_purchase_yes_description", years, opex, premium, payback)
+    }
+    static func verdictPurchaseMaybeDescription(_ years: Int, _ opex: Int, _ premium: Int, _ payback: String) -> String {
+        format("verdict_purchase_maybe_description", years, opex, premium, payback)
+    }
+    static func verdictPurchaseRoughlyEvenDescription(_ years: Int) -> String {
+        format("verdict_purchase_roughly_even_description", years)
+    }
+    static func verdictPurchaseNotYetDescription(_ years: Int, _ opex: Int, _ premium: Int, _ against: Int) -> String {
+        format("verdict_purchase_not_yet_description", years, opex, premium, against)
+    }
+    static func verdictUnderHeadlinePurchase(_ years: Int) -> String {
+        format("verdict_under_headline_purchase", years)
+    }
+    static func verdictProofBreakEvenBeyondYears(_ years: Int) -> String {
+        format("verdict_proof_breakeven_beyond_years", years)
+    }
+    static var verdictRoughlyEvenAssumption: String { string("verdict_roughly_even_assumption") }
+    static func verdictAIFallbackRoughlyEven(_ km: Int) -> String {
+        format("verdict_ai_fallback_roughly_even", km)
+    }
+    static var shareVerdictRoughlyEven: String { string("share_verdict_roughly_even") }
     static var why: String { string("why") }
     static var whatThisMeans: String { string("what_this_means") }
     static func impactSaveBetween(_ min: Int, _ max: Int) -> String { format("impact_save_between", min, max) }
@@ -787,7 +812,6 @@ enum L10n {
     static var leadSendFailed: String { string("lead_send_failed") }
     static var leadSendUnavailable: String { string("lead_send_unavailable") }
     static var leadConsentRequired: String { string("lead_consent_required") }
-    static var verdictOpexOnlyUnderHeadline: String { string("verdict_opex_only_under_headline") }
     static var tcoExtrasTitle: String { string("tco_extras_title") }
     static var tcoExtrasClosed: String { string("tco_extras_closed") }
     static var tcoExtrasIntro: String { string("tco_extras_intro") }

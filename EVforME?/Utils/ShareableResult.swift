@@ -14,6 +14,7 @@ extension SimulationResult {
         switch verdict {
         case .yes: verdictLine = L10n.shareVerdictYes
         case .maybe: verdictLine = L10n.shareVerdictMaybe
+        case .roughlyEven: verdictLine = L10n.shareVerdictRoughlyEven
         case .notYet: verdictLine = L10n.shareVerdictNotYet
         }
         var lines = [
