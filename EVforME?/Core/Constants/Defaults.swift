@@ -102,6 +102,8 @@ enum Defaults {
     }
 
     /// Lead webhook (POST). Vuoto = solo salvataggio locale.
+    /// In Release l’URL è vuoto: il form consulente non è raggiungibile. Se un giorno
+    /// si attiva un webhook, riscrivere prima privacy (in-app + docs/privacy) e ASC.
     static var leadWebhookURL: String {
         let configured = plistOrEnv("EVFORME_LEAD_WEBHOOK_URL")
         if !configured.isEmpty { return configured }
