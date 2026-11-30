@@ -16,7 +16,11 @@ final class VerdictExplanationServiceTests: XCTestCase {
             ),
             targetYearlyBreakdown: OperatingCostBreakdown(
                 energy: 600, maintenance: 300, taxes: 0, insurance: 500, taxesKnown: true
-            )
+            ),
+            comparisonIntent: .alreadyOwned,
+            ownershipYears: 5,
+            netPurchasePremiumEUR: 0,
+            paybackYears: nil
         )
     }
 
