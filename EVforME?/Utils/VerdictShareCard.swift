@@ -44,13 +44,13 @@ struct VerdictShareCardView: View {
                 .frame(width: 48, height: 5)
                 .padding(.bottom, 18)
 
-            Text(result.verdict.title)
+            Text(result.headline.title)
                 .font(.system(size: 42, weight: .bold, design: .serif))
                 .foregroundStyle(ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.bottom, 10)
 
-            Text(result.verdict.description)
+            Text(result.headline.description)
                 .font(.system(size: 15, weight: .regular, design: .default))
                 .foregroundStyle(muted)
                 .fixedSize(horizontal: false, vertical: true)

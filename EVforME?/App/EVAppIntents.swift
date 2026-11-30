@@ -89,7 +89,7 @@ enum SimulateEVIntentRunner {
         } else {
             savingsBit = L10n.impactCurrentCheaper()
         }
-        let summary = "\(result.verdict.title). \(sourceName) → \(targetName). \(savingsBit) · \(L10n.impactChargePerWeek(result.weeklyCharges))"
+        let summary = "\(result.headline.title). \(sourceName) → \(targetName). \(savingsBit) · \(L10n.impactChargePerWeek(result.weeklyCharges))"
         return Outcome(message: summary, didSimulate: true)
     }
 }

@@ -59,7 +59,7 @@ enum PDFReportService {
             ]
 
             ("EVforME?" as NSString).draw(at: CGPoint(x: 36, y: 22), withAttributes: brandAttrs)
-            (result.verdict.title as NSString).draw(at: CGPoint(x: 36, y: 44), withAttributes: titleAttrs)
+            (result.headline.title as NSString).draw(at: CGPoint(x: 36, y: 44), withAttributes: titleAttrs)
 
             var y: CGFloat = 112
             func drawSection(_ title: String, _ body: String) {
@@ -83,7 +83,7 @@ enum PDFReportService {
             drawSection(
                 L10n.why,
                 """
-                \(result.verdict.description)
+                \(result.headline.description)
 
                 \(result.yearlySavingsRange.upperBound > 0
                     ? L10n.impactSaveBetween(result.yearlySavingsRange.lowerBound, result.yearlySavingsRange.upperBound)

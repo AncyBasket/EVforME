@@ -14,8 +14,8 @@ enum VerdictLiveActivityController {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
 
         let state = VerdictActivityAttributes.ContentState(
-            title: result.verdict.title,
-            subtitle: result.verdict.description,
+            title: result.headline.title,
+            subtitle: result.headline.description,
             savingsMin: result.yearlySavingsRange.lowerBound,
             savingsMax: result.yearlySavingsRange.upperBound,
             weeklyCharges: result.weeklyCharges,

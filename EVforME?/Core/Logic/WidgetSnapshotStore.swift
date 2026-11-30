@@ -123,10 +123,11 @@ enum WidgetSnapshotStore {
 
     static func save(from result: SimulationResult, input: UserInput) {
         let ice = resolveIceLPer100Km(from: input)
+        let headline = result.headline
         let snapshot = VerdictWidgetSnapshot(
             verdictRaw: result.verdict.rawValue,
-            title: result.verdict.title,
-            subtitle: result.verdict.description,
+            title: headline.title,
+            subtitle: headline.description,
             yearlyKm: input.dailyKm,
             savingsMin: result.yearlySavingsRange.lowerBound,
             savingsMax: result.yearlySavingsRange.upperBound,
