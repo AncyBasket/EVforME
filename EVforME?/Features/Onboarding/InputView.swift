@@ -623,12 +623,19 @@ struct InputView: View {
                                             .frame(width: 100)
                                     }
                                     if userInput.showsItalyCostKit {
-                                        Toggle(L10n.includeIncentivesToggle, isOn: $userInput.includeIncentives)
-                                            .font(Typography.readingBody)
-                                            .tint(.accent)
-                                        Text(L10n.includeIncentivesHint)
-                                            .font(Typography.readingCaption)
-                                            .foregroundColor(.secondaryText)
+                                        if ItalianIncentives.showsIncludeIncentivesToggle() {
+                                            Toggle(L10n.includeIncentivesToggle, isOn: $userInput.includeIncentives)
+                                                .font(Typography.readingBody)
+                                                .tint(.accent)
+                                            Text(L10n.includeIncentivesHint)
+                                                .font(Typography.readingCaption)
+                                                .foregroundColor(.secondaryText)
+                                        } else {
+                                            Text(L10n.includeIncentivesClosedNote)
+                                                .font(Typography.readingCaption)
+                                                .foregroundColor(.secondaryText)
+                                                .fixedSize(horizontal: false, vertical: true)
+                                        }
                                     }
                                 }
                             }

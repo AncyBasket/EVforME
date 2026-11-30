@@ -241,9 +241,9 @@
 "subsection_battery_title" = "Batteria e vita utile";
 "subsection_battery_body" = "Le batterie EV hanno di solito garanzia di 8 anni o 160.000 km. La capacità cala con il tempo e l’uso, ma i dati di garanzia e le soglie di sostituzione variano per modello; questa simulazione non include eventuale sostituzione batteria.";
 "subsection_incentives_title" = "Incentivi";
-"subsection_incentives_body" = "In Italia ecobonus e agevolazioni possono ridurre il prezzo d’acquisto. Per le colonnine domestiche esiste un contributo MIMIT (Bonus colonnine): non è incluso nei calcoli di questa app — verifica requisiti e importi sul sito ufficiale.";
-"incentives_link_title" = "Scopri incentivi e ecobonus aggiornati";
-"wallbox_bonus_link_title" = "Bonus colonnine domestiche (MIMIT)";
+"subsection_incentives_body" = "Il bonus auto elettriche MASE (PNRR) è chiuso: fondi esauriti a ottobre 2025, contratti entro il 30/06/2026. L’app non applica incentivi ai calcoli. Bonus colonnine domestiche (MIMIT): sportello 2026 chiuso il 27/10/2026 per fondi esauriti; per il 2027 controlla la pagina ufficiale.";
+"incentives_link_title" = "Pagina ufficiale MASE sul bonus";
+"wallbox_bonus_link_title" = "Bonus colonnine domestiche (MIMIT): sportello 2026 chiuso";
 "wallbox_bonus_link_a11y_hint" = "Apre nel browser la pagina MIMIT sul Bonus colonnine domestiche.";
 
 /* Assumptions & Transparency */
@@ -349,7 +349,7 @@
 "guide_topic_total_cost_title" = "Costo totale";
 "guide_topic_total_cost_body" = "Il prezzo di listino è una riga in un conto che include energia, manutenzione, assicurazione, deprezzamento e dove applica le tasse. Le elettriche spesso vincono su energia e parti mobili; gomme e polizze possono sorprendere in entrambe le direzioni. La domanda onesta è quali voci pesano per i tuoi km annui e per quanto tieni l’auto.";
 "external_dimensions_link_a11y_hint" = "Apre nel browser il confronto dimensioni su Automobile.it.";
-"incentives_link_a11y_hint" = "Apre nel browser la pagina informativa MIMIT sugli ecobonus.";
+"incentives_link_a11y_hint" = "Apre nel browser il comunicato MASE sull’esaurimento del bonus veicoli elettrici.";
 "vehicle_picker_back_a11y_hint" = "Torna alla griglia delle marche.";
 
 /* AI + input a11y */
@@ -566,7 +566,7 @@
 "last_comparison_data_unchanged" = "Dati aggiornati, stesso quadro.";
 "last_comparison_data_changed" = "I dati sono cambiati — risparmio stimato ora €%d–€%d/anno.";
 "retention_notif_title" = "Il tuo confronto EV";
-"retention_notif_body" = "Vale ancora? Controlla prezzi energia e incentivi sul tuo ultimo confronto.";
+"retention_notif_body" = "Vale ancora? Controlla i prezzi energia sul tuo ultimo confronto.";
 "data_updated_badge_bundled" = "Dati da bundle (offline).";
 "data_updated_badge_at" = "Dati aggiornati il %@.";
 
@@ -579,14 +579,17 @@
 "calculation_opex_breakdown_taxes_unknown" = "Energia €%.0f + Manutenzione €%.0f + Bollo non stimato + Assicurazione €%.0f = €%.0f/anno";
 "italy_kit_insurance_row" = "Assicurazione (stima): attuale ~€%d/anno · elettrificata ~€%d/anno";
 "italy_kit_maintenance_row" = "Manutenzione (paese): attuale ~€%d/anno · elettrificata ~€%d/anno";
-"incentive_window_section_title" = "Finestra incentivo";
+"incentive_window_section_title" = "Incentivi auto elettriche";
 "incentive_window_verify_official" = "Finestra incentivo: verifica aggiornamento sul sito ufficiale.";
 "incentive_window_buy_by" = "Se compro entro %@";
 "incentive_window_open_no_end" = "Finestra incentivo aperta (senza data di fine nel schedule).";
 "incentive_window_possibly_stale" = "Schedule incentivo potrebbe non essere attuale.";
 "incentive_window_possibly_stale_detail" = "La data di fine nel bundle è passata: i numeri restano solo una stima. Controlla il sito ufficiale prima di decidere.";
-"incentive_window_closed_mase_2025" = "Bonus MASE 2025 chiuso (fondi esauriti, termine 30/06/2026)";
+"incentive_window_closed_mase_2025" = "Bonus auto elettriche MASE (PNRR): chiuso. Fondi esauriti a ottobre 2025, contratti entro il 30/06/2026. Oggi questo bonus non si può più chiedere.";
 "incentive_window_starts" = "Finestra incentivo prevista dal %@";
+"incentive_window_mase_official_link_title" = "Pagina ufficiale MASE";
+"incentive_window_mase_official_link_a11y_hint" = "Apre nel browser il comunicato MASE sull’esaurimento del bonus veicoli elettrici.";
+"include_incentives_closed_note" = "Bonus MASE chiuso: nessun incentivo statale applicato al calcolo.";
 "guide_topic_road_tax_title" = "Bollo ed esenzioni EV (orientativo)";
 "guide_topic_road_tax_body" = "In Italia molte BEV hanno avuto esenzione dal bollo per i primi anni dall’immatricolazione, poi regole regionali. Qui mostriamo solo una stima grezza basata sul catalogo e su un’ipotesi tipica di esenzione iniziale — non sostituisce ACI, regione o CAF. Controlla sempre la tua provincia e l’anno di immatricolazione sul canale ufficiale.";
 

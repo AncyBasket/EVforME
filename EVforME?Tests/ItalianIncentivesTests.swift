@@ -24,7 +24,8 @@ final class ItalianIncentivesTests: XCTestCase {
         XCTAssertEqual(bonus, 0, accuracy: 0.01)
         XCTAssertEqual(ItalianIncentives.typicalPurchaseBonusEUR, 0, accuracy: 0.01)
         let badge = ItalianIncentives.windowBadgeText
-        XCTAssertFalse(badge.localizedCaseInsensitiveContains("entro"))
+        // «contratti entro il 30/06/2026» nel banner chiuso è ok; vietato solo «Se compro entro…» / «buy by».
+        XCTAssertFalse(badge.localizedCaseInsensitiveContains("se compro entro"))
         XCTAssertFalse(badge.localizedCaseInsensitiveContains("buy by"))
         XCTAssertTrue(badge.localizedCaseInsensitiveContains("chiuso") || badge.localizedCaseInsensitiveContains("closed"))
         let input = UserInput(
@@ -93,5 +94,74 @@ final class ItalianIncentivesTests: XCTestCase {
             iseeEUR: 25_000
         )
         XCTAssertEqual(bonus, 11_000, accuracy: 0.01)
+    }
+
+    @MainActor
+    func testExpiredSchedule_BannerSaysClosed_NoStaleDetail() async {
+        UserDefaults.standard.removeObject(forKey: "evforme.italianIncentives.cached.v1")
+        UserDefaults.standard.removeObject(forKey: "evforme.italianIncentives.lastFetchAt")
+        let schedule = await ItalianIncentivesService.shared.refresh()
+        guard case .expired = schedule.windowStatus() else {
+            XCTFail("Bundled schedule must be expired today")
+            return
+        }
+        let badge = ItalianIncentives.windowBadgeText
+        XCTAssertTrue(
+            badge.localizedCaseInsensitiveContains("chiuso")
+                || badge.localizedCaseInsensitiveContains("closed")
+        )
+        XCTAssertFalse(ItalianIncentives.shouldShowPossiblyStaleDetail(for: .expired(on: Date())))
+        XCTAssertFalse(schedule.isSchedulePossiblyStale)
+    }
+
+    func testExpiredSchedule_HidesIncentiveToggle() {
+        XCTAssertFalse(ItalianIncentives.showsIncludeIncentivesToggle(for: .expired(on: Date())))
+        XCTAssertFalse(ItalianIncentives.showsIncludeIncentivesToggle(for: .unknown))
+        XCTAssertTrue(ItalianIncentives.showsIncludeIncentivesToggle(for: .active(until: nil)))
+        XCTAssertTrue(
+            ItalianIncentives.showsIncludeIncentivesToggle(
+                for: .active(until: Date().addingTimeInterval(86_400))
+            )
+        )
+        XCTAssertFalse(
+            ItalianIncentives.showsIncludeIncentivesToggle(
+                for: .notYetStarted(from: Date().addingTimeInterval(86_400))
+            )
+        )
+    }
+
+    func testOfficialLinks_IncludeNewMASELink() {
+        XCTAssertTrue(
+            OfficialLinks.allHTTPSLinks.contains(OfficialLinks.maseBonusVeicoliElettriciExhausted)
+        )
+        let url = OfficialLinks.maseBonusVeicoliElettriciExhausted
+        XCTAssertEqual(url.scheme?.lowercased(), "https")
+        XCTAssertEqual(url.host, "www.mase.gov.it")
+    }
+
+    func testIncentiveCopy_NoActiveBonusClaims() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let keys = [
+            "subsection_incentives_body",
+            "incentives_link_title",
+            "wallbox_bonus_link_title",
+        ]
+        for lang in ["it", "en"] {
+            let stringsURL = root.appendingPathComponent("EVforME?/\(lang).lproj/Localizable.strings")
+            XCTAssertTrue(FileManager.default.fileExists(atPath: stringsURL.path), stringsURL.path)
+            let dict = try XCTUnwrap(NSDictionary(contentsOf: stringsURL) as? [String: String])
+            for key in keys {
+                let value = try XCTUnwrap(dict[key], "Missing \(key) in \(lang)")
+                let lower = value.lowercased()
+                XCTAssertFalse(lower.contains("aggiornati"), "\(lang).\(key): \(value)")
+                XCTAssertFalse(lower.contains("updated"), "\(lang).\(key): \(value)")
+                // «ecobonus» solo se nome proprio di pagina; qui non deve comparire.
+                XCTAssertFalse(lower.contains("ecobonus"), "\(lang).\(key): \(value)")
+                XCTAssertFalse(value.contains("1.500"), "\(lang).\(key): \(value)")
+                XCTAssertFalse(value.contains("80%"), "\(lang).\(key): \(value)")
+            }
+        }
     }
 }

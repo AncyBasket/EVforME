@@ -676,7 +676,12 @@ struct VerdictView: View {
     }
 
     private var incentiveWindowSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        let status = ItalianIncentives.windowStatus
+        let expired: Bool = {
+            if case .expired = status { return true }
+            return false
+        }()
+        return VStack(alignment: .leading, spacing: 8) {
             Text(L10n.incentiveWindowSectionTitle)
                 .font(Typography.readingCardTitle)
                 .foregroundColor(.primaryText)
@@ -684,16 +689,27 @@ struct VerdictView: View {
                 .font(Typography.readingCaption)
                 .foregroundColor(.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            if ItalianIncentives.schedule.isSchedulePossiblyStale {
+            if ItalianIncentives.shouldShowPossiblyStaleDetail(for: status) {
                 Text(L10n.incentiveWindowPossiblyStaleDetail)
                     .font(Typography.readingCaption)
                     .foregroundColor(.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Text(L10n.incentivesTransparencyNote)
-                .font(Typography.readingCaption)
-                .foregroundColor(.secondaryText)
-                .fixedSize(horizontal: false, vertical: true)
+            if !expired {
+                Text(L10n.incentivesTransparencyNote)
+                    .font(Typography.readingCaption)
+                    .foregroundColor(.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if expired {
+                Link(destination: OfficialLinks.maseBonusVeicoliElettriciExhausted) {
+                    Text(L10n.incentiveWindowMASEOfficialLinkTitle)
+                        .font(Typography.readingCaption)
+                        .foregroundColor(.ink)
+                        .underline()
+                }
+                .accessibilityHint(L10n.incentiveWindowMASEOfficialLinkA11yHint)
+            }
         }
     }
 

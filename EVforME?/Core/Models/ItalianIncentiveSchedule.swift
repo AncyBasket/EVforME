@@ -145,9 +145,10 @@ nonisolated struct ItalianIncentiveSchedule: Codable, Equatable, Sendable {
         return .active(until: nil)
     }
 
+    /// True solo se la finestra è ambigua (`.unknown`).
+    /// Con `.expired` l’UI usa il banner di chiusura, non il testo “stale”.
     var isSchedulePossiblyStale: Bool {
-        if case .expired = windowStatus() { return true }
-        return false
+        ItalianIncentives.shouldShowPossiblyStaleDetail(for: windowStatus())
     }
 
     static func parseFlexibleDate(_ raw: String?) -> Date? {
