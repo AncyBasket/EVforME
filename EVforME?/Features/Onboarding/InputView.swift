@@ -522,6 +522,11 @@ struct InputView: View {
                                 Text(L10n.publicChargingSourceNote)
                                     .font(Typography.readingCaption)
                                     .foregroundColor(.secondaryText)
+                                Link(
+                                    L10n.publicChargingSourceLinkTitle,
+                                    destination: OfficialLinks.adiconsumPublicChargingSeptember2026
+                                )
+                                .font(Typography.readingCaption)
 
                                 if let period = OfficialCostService.shared.cachedOrBundledCosts()?.electricityPeriod {
                                     Text(L10n.electricityEurostatPeriod(period))

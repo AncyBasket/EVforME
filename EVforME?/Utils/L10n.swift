@@ -759,7 +759,10 @@ enum L10n {
     }
     static var kaskoAmountRequired: String { string("kasko_amount_required") }
     static var publicChargingTypeLabel: String { string("public_charging_type_label") }
-    static var publicChargingSourceNote: String { string("public_charging_source_note") }
+    static var publicChargingSourceNote: String {
+        format("public_charging_source_note", PublicChargingPriceDefaults.localizedSourceMonthYear())
+    }
+    static var publicChargingSourceLinkTitle: String { string("public_charging_source_link_title") }
     static func electricityEurostatPeriod(_ period: String) -> String {
         format("electricity_eurostat_period", period)
     }

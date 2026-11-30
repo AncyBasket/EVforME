@@ -9,22 +9,45 @@ import Foundation
 
 /// Prezzi colonnine pubbliche di default (€/kWh).
 ///
-/// Fonte: Adiconsum Osservatorio tariffe di ricarica, settembre 2026.
-/// L’utente può sovrascrivere con `customPublicPricePerKWh`.
+/// Fonte: Adiconsum/TariffEV Osservatorio tariffe di ricarica — prezzo medio di tutte le tariffe.
+/// Mese/anno in un solo posto (`sourceYear` / `sourceMonth`). L’utente può sovrascrivere.
 enum PublicChargingPriceDefaults {
-    /// Periodo della fonte prezzi pubblici.
-    static let sourcePeriodLabel = "Adiconsum settembre 2026"
+    /// Anno del rilevamento Adiconsum usato in-app (non aggiornare senza rivedere i test di costo).
+    static let sourceYear = 2026
+    /// Mese 1…12 del rilevamento (9 = settembre).
+    static let sourceMonth = 9
+
+    /// Etichetta periodo (IT) per log/commenti — derivata da `sourceYear`/`sourceMonth`.
+    static var sourcePeriodLabel: String {
+        "Adiconsum \(localizedSourceMonthYear(locale: Locale(identifier: "it_IT")))"
+    }
+
+    /// Mese+anno localizzati (unico posto numerico: `sourceYear`/`sourceMonth`).
+    static func localizedSourceMonthYear(locale: Locale = .current) -> String {
+        var comps = DateComponents()
+        comps.year = sourceYear
+        comps.month = sourceMonth
+        comps.day = 1
+        let cal = Calendar(identifier: .gregorian)
+        guard let date = cal.date(from: comps) else {
+            return "\(sourceMonth)/\(sourceYear)"
+        }
+        let formatter = DateFormatter()
+        formatter.locale = locale
+        formatter.setLocalizedDateFormatFromTemplate("MMMM yyyy")
+        return formatter.string(from: date)
+    }
 
     /// Domestico / wallbox — allineato allo slider elettricità di default (fascia Eurostat 2.500–4.999).
     static let homePerKWh: Double = 0.31
-    /// AC pubblico ~22 kW (media Adiconsum).
+    /// AC pubblico ~22 kW (media Adiconsum di tutte le tariffe).
     static let slowACPerKWh: Double = 0.62
-    /// DC fast ~50 kW (media Adiconsum).
+    /// DC fast ~50 kW (media Adiconsum di tutte le tariffe).
     static let fastDCPerKWh: Double = 0.75
-    /// Ultra-fast / HPC (media Adiconsum).
+    /// Ultra-fast / HPC (media Adiconsum di tutte le tariffe).
     static let ultraFastPerKWh: Double = 0.74
-    /// Tesla Supercharger: senza tariffa Adiconsum dedicata usiamo la fascia HPC Adiconsum
-    /// (verifica sempre il prezzo in-app Tesla).
+    /// Tesla Supercharger: stima dell’app = media HPC Adiconsum; Tesla ha tariffe proprie
+    /// (compaiono nelle tabelle Adiconsum), verifica nell’app Tesla.
     static let teslaSuperchargerPerKWh: Double = ultraFastPerKWh
 }
 

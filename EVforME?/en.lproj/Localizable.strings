@@ -482,7 +482,7 @@
 "charging_type_public_ultra_fast" = "Ultra-fast charging";
 "charging_type_public_ultra_fast_description" = "Ultra-fast charging (150+ kW)";
 "charging_type_tesla_supercharger" = "Tesla Supercharger";
-"charging_type_tesla_supercharger_description" = "Tesla network (starter estimate = Adiconsum HPC band; check the Tesla app price)";
+"charging_type_tesla_supercharger_description" = "Tesla network (app estimate = Adiconsum HPC average; Tesla has its own tariffs — check the Tesla app)";
 
 /* App Intents */
 "intent_simulate_title" = "Simulate EV suitability";
@@ -701,7 +701,8 @@
 "kasko_theft_amount_placeholder" = "Required when enabled";
 "kasko_amount_required" = "Enter the comprehensive/theft amount — we do not estimate a % of car value.";
 "public_charging_type_label" = "Public charging";
-"public_charging_source_note" = "Public charging: Adiconsum September 2026";
+"public_charging_source_note" = "Public charging: average of all tariffs surveyed by Adiconsum/TariffEV, %@. Yours may differ — enter it.";
+"public_charging_source_link_title" = "Adiconsum source (tables)";
 "electricity_eurostat_period" = "Eurostat electricity: period %@ (band 2,500–4,999 kWh)";
 "calculation_current_cheaper" = "With these numbers your current car has lower running costs.";
 "impact_current_cheaper" = "• With these numbers your current car costs less.";
