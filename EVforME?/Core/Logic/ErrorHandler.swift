@@ -57,6 +57,19 @@ final class ErrorHandler {
             }
         }
     }
+
+    /// Errori di sfondo (refresh dati): log + storico, nessun alert.
+    func recordSilently(_ error: AppError, context: ErrorContext) {
+        errorQueue.async { [weak self] in
+            self?.logError(error, context: context)
+            self?.storeError(error, context: context)
+        }
+    }
+
+    /// Errori di sfondo (refresh dati): log + storico, nessun alert.
+    func recordSilently(_ error: Error, context: ErrorContext) {
+        recordSilently(AppError.from(error), context: context)
+    }
     
     /// Handle a result type
     func handleResult<T>(_ result: AppResult<T>, context: ErrorContext = .general, userMessage: String? = nil) {
