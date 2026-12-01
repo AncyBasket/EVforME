@@ -222,9 +222,9 @@
 "subsection_battery_title" = "Battery and lifespan";
 "subsection_battery_body" = "EV batteries typically have an 8-year or 160,000 km warranty. Capacity declines with time and use; warranty thresholds vary by model. This simulation does not include possible battery replacement.";
 "subsection_incentives_title" = "Incentives";
-"subsection_incentives_body" = "In Italy, ecobonus and other schemes can lower purchase price. Home chargers may qualify for a MIMIT contribution (Bonus colonnine): it is not included in this app’s calculations — check eligibility and amounts on the official site.";
-"incentives_link_title" = "Find out about incentives and ecobonus";
-"wallbox_bonus_link_title" = "Home charger bonus (MIMIT)";
+"subsection_incentives_body" = "The MASE (PNRR) EV purchase bonus is closed: funds ran out in October 2025, contracts by 30/06/2026. The app applies no incentives in calculations. Home charger bonus (MIMIT): 2026 desk closed on 27/10/2026 after funds ran out; for 2027 check the official page.";
+"incentives_link_title" = "Official MASE page on the bonus";
+"wallbox_bonus_link_title" = "Home charger bonus (MIMIT): 2026 desk closed";
 "wallbox_bonus_link_a11y_hint" = "Opens the MIMIT Bonus colonnine domestiche page in your browser.";
 
 /* Assumptions & Transparency */
@@ -331,7 +331,7 @@
 "guide_topic_total_cost_title" = "Total cost picture";
 "guide_topic_total_cost_body" = "Sticker price is one line in a ledger that also includes energy, maintenance, insurance, depreciation, and taxes where they apply. EVs often win on energy and moving parts, while tires and insurance can surprise in either direction. The honest question is which lines dominate for your annual km and how long you keep the car.";
 "external_dimensions_link_a11y_hint" = "Opens the Automobile.it size comparison in your browser.";
-"incentives_link_a11y_hint" = "Opens the Italian government ecobonus information page in your browser.";
+"incentives_link_a11y_hint" = "Opens the MASE notice that the EV purchase bonus funds are exhausted.";
 "vehicle_picker_back_a11y_hint" = "Returns to the list of brands.";
 
 /* AI + input a11y */
@@ -568,7 +568,7 @@
 "last_comparison_data_unchanged" = "Data refreshed — same picture.";
 "last_comparison_data_changed" = "Data changed — estimated savings now €%d–€%d/year.";
 "retention_notif_title" = "Your EV comparison";
-"retention_notif_body" = "Still holds? Check energy prices and incentives on your last comparison.";
+"retention_notif_body" = "Still holds? Check energy prices on your last comparison.";
 "data_updated_badge_bundled" = "Using bundled data (offline).";
 "data_updated_badge_at" = "Data updated %@.";
 
@@ -581,14 +581,17 @@
 "calculation_opex_breakdown_taxes_unknown" = "Energy €%.0f + Maintenance €%.0f + Road tax not estimated + Insurance €%.0f = €%.0f/yr";
 "italy_kit_insurance_row" = "Insurance (est.): current ~€%d/yr · electrified ~€%d/yr";
 "italy_kit_maintenance_row" = "Maintenance (by country): current ~€%d/yr · electrified ~€%d/yr";
-"incentive_window_section_title" = "Incentive window";
+"incentive_window_section_title" = "EV purchase incentives";
 "incentive_window_verify_official" = "Incentive window: check the official site for updates.";
 "incentive_window_buy_by" = "If I buy by %@";
 "incentive_window_open_no_end" = "Incentive window open (no end date in schedule).";
 "incentive_window_possibly_stale" = "Incentive schedule may be out of date.";
 "incentive_window_possibly_stale_detail" = "The bundled end date has passed: figures remain an estimate only. Check the official site before deciding.";
-"incentive_window_closed_mase_2025" = "MASE 2025 bonus closed (funds exhausted, deadline 30/06/2026)";
+"incentive_window_closed_mase_2025" = "MASE (PNRR) EV purchase bonus: closed. Funds ran out in October 2025, contracts by 30/06/2026. This bonus can no longer be claimed.";
 "incentive_window_starts" = "Incentive window expected from %@";
+"incentive_window_mase_official_link_title" = "Official MASE page";
+"incentive_window_mase_official_link_a11y_hint" = "Opens the MASE notice that the EV purchase bonus funds are exhausted.";
+"include_incentives_closed_note" = "MASE bonus closed: no state incentive applied to the calculation.";
 "guide_topic_road_tax_title" = "Road tax & EV exemptions (indicative)";
 "guide_topic_road_tax_body" = "In Italy many BEVs have had road-tax exemption for the first years after registration, then regional rules. We show only a rough estimate from the catalog plus a typical early-exemption hypothesis — not a substitute for ACI, your region, or a tax advisor. Always check your province and registration year on official channels.";
 

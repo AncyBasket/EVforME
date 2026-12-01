@@ -38,7 +38,8 @@ final class ItalianIncentiveScheduleTests: XCTestCase {
     func testValidUntilPastIsExpired() {
         let schedule = makeSchedule(validUntil: "2020-01-01")
         if case .expired = schedule.windowStatus(asOf: date("2026-09-20")) {
-            XCTAssertTrue(schedule.isSchedulePossiblyStale)
+            // Expired → banner di chiusura, non testo “stale”.
+            XCTAssertFalse(schedule.isSchedulePossiblyStale)
         } else {
             XCTFail("Expected expired")
         }

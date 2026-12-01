@@ -11,10 +11,15 @@ enum OfficialLinks {
     /// Portale MASE / PNRR Bonus Veicoli Elettrici (ISEE + rottamazione). Verificato ott 2026.
     static let italianVehicleIncentives = URL(string: "https://www.bonusveicolielettrici.mase.gov.it/index.html")!
 
+    /// Comunicato MASE: plafond PNRR esaurito (misura chiusa). Verificato 30/11/2026.
+    static let maseBonusVeicoliElettriciExhausted = URL(
+        string: "https://www.mase.gov.it/portale/-/pnrr-bonus-veicoli-elettrici-esaurito-plafond-per-incentivo-richiesti-oltre-55.600-voucher"
+    )!
+
     /// Ecobonus MIMIT / Invitalia (tabelle contributi storiche).
     static let mimitEcobonusContributi = URL(string: "https://ecobonus.mimit.gov.it/index.php/contributi")!
 
-    /// Bonus colonnine domestiche MIMIT (contributo acquisto/posa). Verificato 25/10/2026.
+    /// Bonus colonnine domestiche MIMIT (contributo acquisto/posa). Verificato 30/11/2026.
     static let mimitBonusColonnineDomestiche = URL(string: "https://www.mimit.gov.it/it/incentivi/bonus-colonnine-domestiche")!
 
     /// Dataset EEA CO₂ cars (fonte catalogo WLTP / fill da co2cars).
@@ -40,6 +45,7 @@ enum OfficialLinks {
     static var allHTTPSLinks: [URL] {
         [
             italianVehicleIncentives,
+            maseBonusVeicoliElettriciExhausted,
             mimitEcobonusContributi,
             mimitBonusColonnineDomestiche,
             eeaCO2CarsDataset,

@@ -51,7 +51,7 @@ Inserisci chilometri, prezzi e le due auto: ottieni un verdetto onesto: in «Gi�
 Cosa trovi nell’app
 • Banco di prova con catalogo veicoli e scenari ottimistico / realistico / pessimistico
 • Ultimo confronto: riapri, ricalcola con i dati di oggi o ripristina il form
-• Kit Italia: stato Bonus MASE (chiuso 2025), stime orientative di bollo, assicurazione e manutenzione (ICE vs EV)
+• Kit Italia: stato Bonus MASE (fondi esauriti ott 2025, chiuso al 30/06/2026), stime orientative di bollo, assicurazione e manutenzione (ICE vs EV)
 • Fuori Italia: inserisci i tuoi prezzi — niente default MIMIT/Eurostat/Adiconsum/IVASS
 • Colonnine vicine: mappa leggera via Mappe Apple (ricerca locale), posizione solo se la chiedi
 • Guide brevi, report PDF gratis, widget / Live Activity sul verdetto
@@ -95,7 +95,7 @@ Enter km, prices and two vehicles for an honest verdict: in “Already mine” h
 What’s inside
 • Workshop bench with vehicle catalog and optimistic / realistic / pessimistic scenarios
 • Last comparison: reopen, recalculate with today’s data, or restore the form
-• Italy kit: Bonus MASE status (closed 2025), indicative road tax, insurance and maintenance (ICE vs EV)
+• Italy kit: Bonus MASE status (funds exhausted Oct 2025, closed as of 30/06/2026), indicative road tax, insurance and maintenance (ICE vs EV)
 • Outside Italy: enter your own prices — no silent Italian MIMIT/Eurostat/Adiconsum/IVASS defaults
 • Nearby chargers: lightweight Apple Maps search; location only when you open the map
 • Short guides, free PDF report, widget / Live Activity

@@ -21,6 +21,22 @@ nonisolated enum ItalianIncentives {
         schedule.windowStatus()
     }
 
+    /// Toggle «includi incentivi»: solo con finestra `.active`.
+    static func showsIncludeIncentivesToggle(
+        for status: IncentiveWindowStatus = windowStatus
+    ) -> Bool {
+        if case .active = status { return true }
+        return false
+    }
+
+    /// Dettaglio “schedule stale”: non per `.expired` (c’è già il banner di chiusura).
+    static func shouldShowPossiblyStaleDetail(
+        for status: IncentiveWindowStatus = windowStatus
+    ) -> Bool {
+        if case .unknown = status { return true }
+        return false
+    }
+
     /// Copy UI per la finestra incentivo. Stato chiuso: niente "Se compro entro…".
     static var windowBadgeText: String {
         switch windowStatus {

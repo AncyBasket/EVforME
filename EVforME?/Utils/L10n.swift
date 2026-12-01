@@ -684,6 +684,7 @@ enum L10n {
     static var targetPurchasePriceLabel: String { string("target_purchase_price_label") }
     static var includeIncentivesToggle: String { string("include_incentives_toggle") }
     static var includeIncentivesHint: String { string("include_incentives_hint") }
+    static var includeIncentivesClosedNote: String { string("include_incentives_closed_note") }
     static var comparisonIntentSectionTitle: String { string("comparison_intent_section_title") }
     static var comparisonIntentPurchaseTitle: String { string("comparison_intent_purchase_title") }
     static var comparisonIntentPurchaseSubtitle: String { string("comparison_intent_purchase_subtitle") }
@@ -853,6 +854,8 @@ enum L10n {
     static var incentiveWindowPossiblyStaleDetail: String { string("incentive_window_possibly_stale_detail") }
     static var incentiveWindowClosedMASE2025: String { string("incentive_window_closed_mase_2025") }
     static func incentiveWindowStarts(_ date: String) -> String { format("incentive_window_starts", date) }
+    static var incentiveWindowMASEOfficialLinkTitle: String { string("incentive_window_mase_official_link_title") }
+    static var incentiveWindowMASEOfficialLinkA11yHint: String { string("incentive_window_mase_official_link_a11y_hint") }
     static var guideTopicRoadTaxTitle: String { string("guide_topic_road_tax_title") }
     static var guideTopicRoadTaxBody: String { string("guide_topic_road_tax_body") }
 
